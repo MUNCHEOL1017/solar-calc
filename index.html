@@ -1214,7 +1214,7 @@
           </div>
           <p class="link-sub" id="cmpSpotSub">SMP 120원 + REC 70,000원 × 가중치 1.2 = 84.0원/kWh · 100kW · 3.6h · 30일</p>
         </div>
-        <p class="assume-line" id="cmpParityNote">비교 기준: 현물·장기계약 모두 Tab 1의 REC 가중치 1.2를 같은 값으로 적용 · 장기계약 상한가 146,915원/MWh(SMP+1REC) × 가중치 1.2 = 합산 159.028원/kWh</p>
+        <p class="assume-line" id="cmpParityNote">비교 기준: 현물·장기계약 모두 Tab 1의 REC 가중치 1.2를 같은 값으로 적용 · 장기계약 낙찰가 146,915원/MWh(SMP+1REC)를 가중치 1.2로 환산 = 합산 159.028원/kWh</p>
 
         <div class="field-block">
           <div class="range-head">
@@ -1304,7 +1304,7 @@
           </div>
         </div>
         <p class="cmp-verdict is-spot" id="cmpMonthlyDiff" aria-live="polite">첫해 월 매출은 현물시장이 485,698원 유리해요 (+28.3%)</p>
-        <p class="fineprint" id="cmpMonthlyFine">첫해(1년차) 발전량 기준 · 부가세(VAT) 별도 · 공급가액 기준 · 현물·장기 동일 가중치 1.2 · 장기 상한가 146,915원/MWh 환산 159.028원/kWh</p>
+        <p class="fineprint" id="cmpMonthlyFine">첫해(1년차) 발전량 기준 · 부가세(VAT) 별도 · 공급가액 기준 · 현물·장기 동일 가중치 1.2 · 장기 낙찰가 146,915원/MWh 환산 159.028원/kWh</p>
       </div>
 
       <div class="card">
@@ -3218,10 +3218,9 @@
     els.cmpSpotPrice.textContent = fmtP(m.spotP1);
     els.cmpSpotSub.textContent = 'SMP ' + fmtDecimal(inputs.smp) + '원 + REC ' + fmtWon(inputs.rec) + '원 × 가중치 ' + fmtWeight(inputs.weight)
       + ' = ' + fmtP(m.recEff) + '원/kWh · ' + fmt1(inputs.kw) + 'kW · ' + fmt1(inputs.hours) + 'h · ' + inputs.days + '일';
-    els.cmpParityNote.textContent = '비교 기준: 현물·장기계약 모두 Tab 1의 REC 가중치 ' + fmtWeight(inputs.weight) + '를 같은 값으로 적용 · '
-      + (cmp.mode === 'bid'
-        ? '장기계약 상한가 ' + fmtWon(cmp.bidPrice) + '원/MWh(SMP+1REC) × 가중치 ' + fmtWeight(inputs.weight) + ' = 합산 ' + fmtUnit(m.fixedPerKwh) + '원/kWh'
-        : '장기계약 합산 고정단가 직접 입력 ' + fmtUnit(m.fixedPerKwh) + '원/kWh');
+    els.cmpParityNote.textContent = cmp.mode === 'bid'
+      ? '비교 기준: 현물·장기계약 모두 Tab 1의 REC 가중치 ' + fmtWeight(inputs.weight) + '를 같은 값으로 적용 · 장기계약 낙찰가 ' + fmtWon(cmp.bidPrice) + '원/MWh(SMP+1REC)를 가중치 ' + fmtWeight(inputs.weight) + '로 환산 = 합산 ' + fmtUnit(m.fixedPerKwh) + '원/kWh'
+      : '비교 기준: 현물은 Tab 1의 REC 가중치 ' + fmtWeight(inputs.weight) + ' 적용 · 장기계약은 직접 입력한 합산 고정단가 ' + fmtUnit(m.fixedPerKwh) + '원/kWh(가중치를 반영한 단가를 입력하세요)';
     els.spotTrendVal.textContent = fmtSignedPct(cmp.spotTrend);
     els.spotTrend.style.setProperty('--range-pct', (((cmp.spotTrend + 10) / 15) * 100).toFixed(1) + '%');
 
@@ -3233,8 +3232,10 @@
     }
 
     els.cmpBasisPill.textContent = fmt1(inputs.kw) + 'kW · ' + fmt1(inputs.hours) + 'h · ' + inputs.days + '일';
-    els.cmpMonthlyFine.textContent = '첫해(1년차) 발전량 기준 · 부가세(VAT) 별도 · 공급가액 기준 · 현물·장기 동일 가중치 ' + fmtWeight(inputs.weight)
-      + (cmp.mode === 'bid' ? ' · 장기 상한가 ' + fmtWon(cmp.bidPrice) + '원/MWh 환산 ' + fmtUnit(m.fixedPerKwh) + '원/kWh' : ' · 합산 고정단가 직접 입력 ' + fmtUnit(m.fixedPerKwh) + '원/kWh');
+    els.cmpMonthlyFine.textContent = '첫해(1년차) 발전량 기준 · 부가세(VAT) 별도 · 공급가액 기준 · '
+      + (cmp.mode === 'bid'
+        ? '현물·장기 동일 가중치 ' + fmtWeight(inputs.weight) + ' · 장기 낙찰가 ' + fmtWon(cmp.bidPrice) + '원/MWh 환산 ' + fmtUnit(m.fixedPerKwh) + '원/kWh'
+        : '현물 가중치 ' + fmtWeight(inputs.weight) + ' · 합산 고정단가 직접 입력 ' + fmtUnit(m.fixedPerKwh) + '원/kWh(가중치 반영 단가)');
     els.cmpSpotMonthly.textContent = fmtWon(m.spotMonthly);
     els.cmpLtMonthly.textContent = fmtWon(m.ltMonthly);
     els.cmpSpotMonthly.parentElement.classList.toggle('is-tight', els.cmpSpotMonthly.textContent.length > 9);
