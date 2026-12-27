@@ -6,11 +6,10 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
-<meta name="description" content="태양광 발전소 월 예상 수익(SMP·REC)·월 순수익(실수령) 계산, 현물 vs 장기계약 비교, 월별 실적 기록장, 세금계산서·인증서·안전검사 마감 D-Day를 계산하는 무료 도구">
+<meta name="description" content="태양광 발전소 월 예상 수익(SMP·REC)·월 순수익(세전 예상) 계산, 현물 vs 장기계약 비교, 월별 실적 기록장, 세금계산서·인증서·안전검사 마감 D-Day를 계산하는 무료 도구">
 <title>솔라계산기 · 태양광 월 예상 수익 · 세금계산서 마감</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<!-- 솔라계산기 독립 웹·PWA — 배포 주소 https://solar.ojiraper.co.kr/ (GitHub Pages · 커스텀 도메인) -->
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://solar.ojiraper.co.kr/">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -25,7 +24,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="솔라계산기">
 <meta property="og:title" content="솔라계산기 · 태양광 월 예상 수익 · 세금계산서 마감">
-<meta property="og:description" content="태양광 발전소 월 예상 수익(SMP·REC)·월 순수익(실수령) 계산, 현물 vs 장기계약 비교, 월별 실적 기록장, 세금계산서·인증서·안전검사 마감 D-Day를 계산하는 무료 도구">
+<meta property="og:description" content="태양광 발전소 월 예상 수익(SMP·REC)·월 순수익(세전 예상) 계산, 현물 vs 장기계약 비교, 월별 실적 기록장, 세금계산서·인증서·안전검사 마감 D-Day를 계산하는 무료 도구">
 <meta property="og:url" content="https://solar.ojiraper.co.kr/">
 <meta property="og:image" content="https://solar.ojiraper.co.kr/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -33,7 +32,7 @@
 <meta property="og:image:alt" content="솔라계산기 — 태양광 월 예상 수익 · 세금계산서 마감 계산기">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="솔라계산기 · 태양광 월 예상 수익 · 세금계산서 마감">
-<meta name="twitter:description" content="태양광 발전소 월 예상 수익(SMP·REC)·월 순수익(실수령) 계산, 현물 vs 장기계약 비교, 월별 실적 기록장, 세금계산서·인증서·안전검사 마감 D-Day를 계산하는 무료 도구">
+<meta name="twitter:description" content="태양광 발전소 월 예상 수익(SMP·REC)·월 순수익(세전 예상) 계산, 현물 vs 장기계약 비교, 월별 실적 기록장, 세금계산서·인증서·안전검사 마감 D-Day를 계산하는 무료 도구">
 <meta name="twitter:image" content="https://solar.ojiraper.co.kr/assets/og-image.png">
 <style>
   :root {
@@ -505,7 +504,7 @@
   .preset-chip[aria-pressed="true"] small { color: rgba(255, 255, 255, .88); }
   .preset-foot { margin: 9px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--text-3); }
 
-  /* ===== 월 순수익 (실수령) ===== */
+  /* ===== 월 순수익 (세전 예상) ===== */
   .cost-group { padding: 13px 14px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
   .cost-group + .cost-group { margin-top: 10px; }
   .cost-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
@@ -932,7 +931,7 @@
           <label class="field" for="smp" id="smpField">
             <span class="field-label">SMP 단가</span>
             <span class="input-wrap">
-              <input id="smp" name="smp" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="120" aria-label="SMP 단가 (원/kWh)">
+              <input id="smp" name="smp" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="120" aria-label="SMP 단가 (원/kWh)">
               <span class="unit">원/kWh</span>
             </span>
           </label>
@@ -1053,10 +1052,10 @@
         <p class="fineprint">예시 단가 기준 추정치이며 실제 정산액은 한전·전력거래소 고지서 기준입니다.</p>
       </div>
 
-      <!-- ===================== 월 순수익 (실수령) ===================== -->
+      <!-- ===================== 월 순수익 (세전 예상) ===================== -->
       <div class="card" id="netCard" aria-live="polite">
         <div class="card-head">
-          <h2>월 순수익 (실수령)</h2>
+          <h2>월 순수익 (세전 예상)</h2>
           <span class="basis-pill" id="netModePill">현물 · VAT 별도</span>
         </div>
 
@@ -1091,7 +1090,6 @@
               <span class="switch-track" aria-hidden="true"></span>
             </label>
           </div>
-          <!-- KAKAO-LINK-1: 오토솔라 카톡 무료 안내 (앱인토스 검수 지적 시 이 블록 삭제) -->
           <div class="kakao-helper" id="agencyHelper">
             <p class="kakao-helper-q">한전 메일 정산·세금계산서·REC 매월 직접 챙기기 번거로우신가요?</p>
             <a class="kakao-btn" href="https://pf.kakao.com/_axivDX/chat" target="_blank" rel="noopener">오토솔라 카톡 무료 안내</a>
@@ -1128,9 +1126,9 @@
               </span>
             </label>
             <label class="field" for="loanYears">
-              <span class="field-label">상환 기간</span>
+              <span class="field-label">전체 대출 기간(거치 포함)</span>
               <span class="input-wrap">
-                <input id="loanYears" name="loanYears" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="15" aria-label="대출 상환 기간 (년)">
+                <input id="loanYears" name="loanYears" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="15" aria-label="대출 전체 기간 (년, 거치 포함)">
                 <span class="unit">년</span>
               </span>
             </label>
@@ -1142,6 +1140,7 @@
               </span>
             </label>
           </div>
+          <p class="assume-line" id="loanPeriodExample">예: 전체 15년, 거치 3년이면 실제 원금 상환은 12년</p>
           <div class="field-block loan-method">
             <span class="field-label" id="loanMethodLabel">상환 방식</span>
             <div class="seg seg-2" role="group" aria-labelledby="loanMethodLabel" id="loanMethodSeg">
@@ -1161,7 +1160,7 @@
               <span class="loan-compare-sub" id="loanAfterSub"></span>
             </div>
           </div>
-          <p class="assume-line" id="loanNote">대출이 있으면 원금(만 원)·연 금리·상환 기간을 입력하세요. 원리금균등 방식으로 월 원리금을 자동 계산합니다.</p>
+          <p class="assume-line" id="loanNote">대출이 있으면 원금(만 원)·연 금리·전체 대출 기간(거치 포함)을 입력하세요. 원리금균등 방식으로 월 원리금을 자동 계산합니다.</p>
         </div>
 
         <div class="net-receipt">
@@ -1178,7 +1177,7 @@
         </div>
 
         <div class="total-box">
-          <span class="total-label">월 예상 순수익 <small id="netTotalBasis">(실수령, VAT 별도 기준)</small></span>
+          <span class="total-label">월 예상 순수익 <small id="netTotalBasis">(세전 예상, VAT 별도 기준)</small></span>
           <span class="total-value"><span id="netMonthly">2,123,200</span><small>원</small></span>
           <span class="net-annual">연 환산 순수익 <b id="netAnnual">25,478,400</b>원</span>
         </div>
@@ -1215,6 +1214,7 @@
           </div>
           <p class="link-sub" id="cmpSpotSub">SMP 120원 + REC 70,000원 × 가중치 1.2 = 84.0원/kWh · 100kW · 3.6h · 30일</p>
         </div>
+        <p class="assume-line" id="cmpParityNote">비교 기준: 현물·장기계약 모두 Tab 1의 REC 가중치 1.2를 같은 값으로 적용 · 장기계약 상한가 146,915원/MWh(SMP+1REC) × 가중치 1.2 = 합산 159.028원/kWh</p>
 
         <div class="field-block">
           <div class="range-head">
@@ -1240,21 +1240,21 @@
         <div class="field-block">
           <span class="field-label" id="ltModeLabel">계약 방식</span>
           <div class="seg seg-2" role="group" aria-labelledby="ltModeLabel" id="ltModeSeg">
-            <button type="button" class="seg-btn seg-btn-2l" data-lt-mode="fixed" aria-pressed="true"><span>합산 고정단가</span><small>원/kWh 직접 입력</small></button>
-            <button type="button" class="seg-btn seg-btn-2l" data-lt-mode="bid" aria-pressed="false"><span>입찰 낙찰가</span><small>SMP+1REC · 원/MWh</small></button>
+            <button type="button" class="seg-btn seg-btn-2l" data-lt-mode="fixed" aria-pressed="false"><span>합산 고정단가</span><small>원/kWh 직접 입력</small></button>
+            <button type="button" class="seg-btn seg-btn-2l" data-lt-mode="bid" aria-pressed="true"><span>입찰 낙찰가</span><small>SMP+1REC · 원/MWh</small></button>
           </div>
         </div>
 
-        <div class="field-block" id="fixedPriceBlock">
+        <div class="field-block" id="fixedPriceBlock" hidden>
           <label class="field" for="fixedPrice">
             <span class="field-label">합산 고정단가 (SMP + REC 합산, 원/kWh)</span>
             <span class="input-wrap">
-              <input id="fixedPrice" name="fixedPrice" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="146.9" aria-label="합산 고정단가 (원/kWh)">
+              <input id="fixedPrice" name="fixedPrice" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="159.028" aria-label="합산 고정단가 (원/kWh)">
               <span class="unit">원/kWh</span>
             </span>
           </label>
         </div>
-        <div class="field-block" id="bidPriceBlock" hidden>
+        <div class="field-block" id="bidPriceBlock">
           <label class="field" for="bidPrice">
             <span class="field-label">입찰 낙찰가 (SMP + 1REC, 원/MWh)</span>
             <span class="input-wrap">
@@ -1263,7 +1263,7 @@
             </span>
           </label>
         </div>
-        <p class="assume-line" id="ltCalcNote">고정단가 <b>146.9원/kWh</b> · 현재 현물 합산 단가(204.0원) 대비 -57.1원 (-28.0%)</p>
+        <p class="assume-line" id="ltCalcNote">환산 고정단가 <b>159.0원/kWh</b> (159,028원/MWh) = 기준가 86,350 + (낙찰가 146,915 - 86,350) × 가중치 1.2 · 현재 현물 합산 단가(204.0원) 대비 -45.0원 (-22.0%)</p>
 
         <div class="field-block">
           <span class="field-label" id="ltYearsLabel">계약 기간 <small>· 기존 설비는 20년 - 운영기간</small></span>
@@ -1298,13 +1298,13 @@
           </div>
           <div class="cmp-tile cmp-tile-lt">
             <span class="cmp-tag">장기계약 <small id="cmpLtTagYears">20년</small></span>
-            <span class="cmp-big"><span id="cmpLtMonthly">1,586,520</span><small>원</small></span>
-            <span class="cmp-sub" id="cmpLtUnit">고정 146.9원/kWh</span>
+            <span class="cmp-big"><span id="cmpLtMonthly">1,717,502</span><small>원</small></span>
+            <span class="cmp-sub" id="cmpLtUnit">환산 고정 159.0원/kWh</span>
             <span class="cmp-bar" aria-hidden="true"><i id="cmpLtBar"></i></span>
           </div>
         </div>
-        <p class="cmp-verdict is-spot" id="cmpMonthlyDiff" aria-live="polite">첫해 월 매출은 현물시장이 616,680원 유리해요 (+38.9%)</p>
-        <p class="fineprint">첫해(1년차) 발전량 기준 · 부가세(VAT) 별도 · 공급가액 기준</p>
+        <p class="cmp-verdict is-spot" id="cmpMonthlyDiff" aria-live="polite">첫해 월 매출은 현물시장이 485,698원 유리해요 (+28.3%)</p>
+        <p class="fineprint" id="cmpMonthlyFine">첫해(1년차) 발전량 기준 · 부가세(VAT) 별도 · 공급가액 기준 · 현물·장기 동일 가중치 1.2 · 장기 상한가 146,915원/MWh 환산 159.028원/kWh</p>
       </div>
 
       <div class="card">
@@ -1316,7 +1316,7 @@
         <div class="cmp-period">
           <div class="cmp-period-head">
             <span class="cmp-period-name">1년 누적</span>
-            <span class="cmp-chip is-spot" id="cmpDiff1">현물시장 +740만원 유리</span>
+            <span class="cmp-chip is-spot" id="cmpDiff1">현물시장 +583만원 유리</span>
           </div>
           <div class="cmp-vals">
             <div class="cmp-val cmp-val-spot is-win" id="cmpValSpot1">
@@ -1325,7 +1325,7 @@
             </div>
             <div class="cmp-val cmp-val-lt" id="cmpValLt1">
               <span class="cmp-val-l">장기계약</span>
-              <span class="cmp-val-n" id="cmpLtCum1">1,904만원</span>
+              <span class="cmp-val-n" id="cmpLtCum1">2,061만원</span>
             </div>
           </div>
         </div>
@@ -1333,7 +1333,7 @@
         <div class="cmp-period">
           <div class="cmp-period-head">
             <span class="cmp-period-name">10년 누적</span>
-            <span class="cmp-chip is-spot" id="cmpDiff10">현물시장 +3,887만원 유리</span>
+            <span class="cmp-chip is-spot" id="cmpDiff10">현물시장 +2,350만원 유리</span>
           </div>
           <div class="cmp-vals">
             <div class="cmp-val cmp-val-spot is-win" id="cmpValSpot10">
@@ -1342,7 +1342,7 @@
             </div>
             <div class="cmp-val cmp-val-lt" id="cmpValLt10">
               <span class="cmp-val-l">장기계약</span>
-              <span class="cmp-val-n" id="cmpLtCum10">1억 8,616만원</span>
+              <span class="cmp-val-n" id="cmpLtCum10">2억 152만원</span>
             </div>
           </div>
         </div>
@@ -1350,16 +1350,16 @@
         <div class="cmp-period is-strong">
           <div class="cmp-period-head">
             <span class="cmp-period-name">20년 누적</span>
-            <span class="cmp-chip is-spot" id="cmpDiff20">현물시장 +1,918만원 유리</span>
+            <span class="cmp-chip is-lt" id="cmpDiff20">장기계약 +1,081만원 유리</span>
           </div>
           <div class="cmp-vals">
-            <div class="cmp-val cmp-val-spot is-win" id="cmpValSpot20">
+            <div class="cmp-val cmp-val-spot" id="cmpValSpot20">
               <span class="cmp-val-l">현물시장</span>
               <span class="cmp-val-n" id="cmpSpotCum20">3억 8,239만원</span>
             </div>
-            <div class="cmp-val cmp-val-lt" id="cmpValLt20">
+            <div class="cmp-val cmp-val-lt is-win" id="cmpValLt20">
               <span class="cmp-val-l">장기계약</span>
-              <span class="cmp-val-n" id="cmpLtCum20">3억 6,321만원</span>
+              <span class="cmp-val-n" id="cmpLtCum20">3억 9,320만원</span>
             </div>
           </div>
         </div>
@@ -1373,10 +1373,10 @@
         </div>
         <div class="total-box breakeven-box">
           <span class="total-label">손익분기 현물 단가 <small>(이 값 아래면 장기계약 유리)</small></span>
-          <span class="total-value"><span id="cmpBreakeven">193.8</span><small>원/kWh</small></span>
+          <span class="total-value"><span id="cmpBreakeven">209.8</span><small>원/kWh</small></span>
         </div>
-        <p class="breakeven-sentence" id="cmpBreakevenSentence" aria-live="polite">현물 합산 단가가 <b>193.8원/kWh</b> 아래로 떨어지면 장기계약이 유리해요.</p>
-        <p class="breakeven-margin" id="cmpBreakevenMargin">현재 현물 합산 단가 204.0원/kWh → 10.2원 여유 (5.0% 높음)</p>
+        <p class="breakeven-sentence" id="cmpBreakevenSentence" aria-live="polite">현물 합산 단가가 <b>209.8원/kWh</b> 아래로 떨어지면 장기계약이 유리해요.</p>
+        <p class="breakeven-margin" id="cmpBreakevenMargin">현재 현물 합산 단가 204.0원/kWh → 이미 손익분기보다 5.8원 낮아 장기계약이 유리해요</p>
         <p class="fineprint">현물 변동률·REC 시나리오·출력저하율·계약기간은 그대로 두고, 첫해 현물 합산 단가만 바꿨을 때 20년 누적 매출이 장기계약과 같아지는 단가예요.</p>
       </div>
 
@@ -1390,7 +1390,7 @@
           <span class="lg lg-lt"><i></i>장기계약 <span id="cmpChartYears">20년</span></span>
         </div>
         <div class="chart-wrap" id="cmpChart"></div>
-        <p class="chart-caption" id="cmpChartCaption">20년 내내 두 선이 교차하지 않아요. 현재 가정에서는 현물시장 누적 매출이 1,918만원 더 커요.</p>
+        <p class="chart-caption" id="cmpChartCaption">두 누적선은 17.9년차에 교차해요. 그 이후로는 장기계약 누적 매출이 더 커요.</p>
         <p class="fineprint" id="cmpChartNote">누적 공급가액(부가세 별도) 기준</p>
       </div>
 
@@ -1399,7 +1399,7 @@
           <h2>참고 · 유의사항</h2>
         </div>
         <ul class="note-list">
-          <li>기본값 146.9원/kWh(146,915원/MWh)는 2026년 제2차 태양광 고정가격계약 경쟁입찰 공고(재생에너지센터 공고 제2026-40호)의 상한가(육지 · 2021~2026년 준공 · SMP+1REC)를 그대로 쓴 예시값입니다. 실제 계약단가는 낙찰가·REC 가중치·탄소 우대가격(1등급 +16원/kWh, 2등급 +7원/kWh)에 따라 달라지며, 2027년 계약시장 가격은 미확정입니다.</li>
+          <li>장기계약 기본값은 입찰 낙찰가 146,915원/MWh(2026년 제2차 태양광 고정가격계약 경쟁입찰 공고(재생에너지센터 공고 제2026-40호)의 상한가 · 육지 · 2021~2026년 준공 · SMP+1REC)를 Tab 1과 같은 REC 가중치 1.2로 환산한 합산 고정단가 159.028원/kWh입니다. 실제 계약단가는 낙찰가·REC 가중치·탄소 우대가격(1등급 +16원/kWh, 2등급 +7원/kWh)에 따라 달라지며, 2027년 계약시장 가격은 미확정입니다.</li>
           <li>입찰 낙찰가 환산식(2026년 2차 공고 기준): 고정가격 = 기준 전력거래가격 86,350원/MWh + (낙찰가 - 86,350) × REC 가중치(Tab 1). 계약기간은 신규 20년, 기존 설비는 20년 - 운영기간입니다.</li>
           <li>제도 메모(2026-12 기준): 2027년 1월 1일 개정법 시행으로 RPS가 단계적으로 일몰하고 신규 설비는 계약시장(한전 20년 장기고정가격)으로 전환됩니다. REC 현물시장은 2029년 12월 31일까지 한시 운영 예정이고, 기존 현물 설비는 2027~2029년 전환입찰(연 1회)을 거칩니다. 일정·조건은 변경될 수 있습니다.</li>
         </ul>
@@ -1489,7 +1489,7 @@
           <span class="progress-text" id="progressText">0 / 5 완료</span>
         </div>
         <ul class="checklist" id="checkList"></ul>
-        <p class="fineprint">체크한 내용은 이 기기에만 저장되며, 달이 바뀌면 새 체크리스트로 시작합니다. 날짜는 한국 표준시(Asia/Seoul) 기준으로 자동 계산됩니다.</p>
+        <p class="fineprint">체크한 내용은 이 기기에만 저장되며, 달이 바뀌면 새 체크리스트로 시작합니다. 날짜는 한국 표준시(Asia/Seoul) 기준으로 자동 계산됩니다.<br>10일 항목은 전월분 전자세금계산서 발급 기한(부가가치세법 제34조제3항: 공급일이 속하는 달의 다음 달 10일, 그 날이 공휴일 또는 토요일이면 바로 다음 영업일)으로, 토·일·공휴일이면 다음 영업일로 순연됩니다. 15·17·20·25일은 법정 기한이 아닌 권장 점검일입니다. 공휴일은 2026~2028년 관공서 공휴일(우주항공청 월력요항) 기준이며 임시공휴일은 반영되지 않습니다.</p>
       </div>
 
       <div class="card" id="expiryCard">
@@ -1524,7 +1524,6 @@
         </form>
         <ul class="expiry-list" id="expiryList"></ul>
         <p class="empty" id="expiryEmpty">발전소별 공동인증서 만료일과 전기안전 정기검사일을 저장하면 D-Day를 자동으로 계산해 드려요. 같은 발전소 이름으로 다시 저장하면 만료일이 업데이트됩니다.</p>
-        <!-- KAKAO-LINK-2: 오토솔라 카톡 1:1 안내 (앱인토스 검수 지적 시 이 블록 삭제) -->
         <div class="kakao-helper" id="expiryHelper">
           <p class="kakao-helper-q">여러 발전소 만료일·세금계산서 자동 관리가 필요하신가요?</p>
           <a class="kakao-btn" href="https://pf.kakao.com/_axivDX/chat" target="_blank" rel="noopener">오토솔라 카톡 1:1 안내</a>
@@ -1536,7 +1535,6 @@
 
   <footer class="footer">
     <p>오토솔라 · 태양광 운영 도구</p>
-    <!-- KAKAO-LINK-3: 카카오톡 1:1 문의 (앱인토스 검수 지적 시 이 줄 삭제) -->
     <a href="https://pf.kakao.com/_axivDX/chat" target="_blank" rel="noopener noreferrer">카카오톡 1:1 문의</a>
   </footer>
 </div>
@@ -1597,14 +1595,30 @@
   var NET_DEFAULT = { agency: false, otherCost: 0, loanPrincipal: 0, loanRate: 4.5, loanYears: 15, loanGraceYears: 0, loanMethod: 'annuity' };
   var LOAN_METHODS = ['annuity', 'equalp']; /* 원리금균등 / 원금균등 */
   var MAX_LOGS_SHOWN = 12;
-  /* 매월 반복되는 세금계산서 마감 일정 (KST, 매월 같은 날짜) */
+  /* 매월 반복되는 세금계산서 마감 일정 (KST, 매월 같은 날짜)
+     · d10만 법정 기한: 부가가치세법 제34조제3항 — 월합계 세금계산서 등은 공급일이 속하는 달의 다음 달 10일까지
+       (그 날이 공휴일 또는 토요일인 경우에는 바로 다음 영업일) 발급할 수 있음. 국세청 안내: 전자세금계산서는 발급일의 다음 날까지 전송.
+     · 15·17·20·25일은 법정 기한이 아니라 권장 점검일. */
   var SCHEDULE = [
-    { key: 'd10', day: 10, title: '전자세금계산서 국세청 전송·부가세 일정 점검', note: '매월 10일(익월) · 전월 발행분 점검' },
-    { key: 'd15', day: 15, title: '한전 메일(청구서) 1차 도착 확인', note: '매월 15일' },
-    { key: 'd17', day: 17, title: '정발행 검산·발행 준비', note: '매월 17일' },
-    { key: 'd20', day: 20, title: '한전 전자세금계산서 발행 점검', note: '매월 20일' },
-    { key: 'd25', day: 25, title: 'REC 발급 신청·발급량 확인', note: '매월 25일 · 전력거래소/에너지공단 RPS 설비별 발급 내역·가중치 확인' }
+    { key: 'd10', day: 10, rollover: true, title: '전월분 전자세금계산서 발급 기한', note: '매월 10일(익월)까지 · 토·공휴일이면 바로 다음 영업일 · 부가가치세법 제34조제3항' },
+    { key: 'd15', day: 15, title: '한전 메일(청구서) 1차 도착 확인', note: '권장 점검일 · 매월 15일' },
+    { key: 'd17', day: 17, title: '정발행 검산·발행 준비', note: '권장 점검일 · 매월 17일' },
+    { key: 'd20', day: 20, title: '한전 전자세금계산서 발행 점검', note: '권장 점검일 · 매월 20일' },
+    { key: 'd25', day: 25, title: 'REC 발급 신청·발급량 확인', note: '권장 점검일 · 매월 25일 · 전력거래소/에너지공단 RPS 설비별 발급 내역·가중치 확인' }
   ];
+  /* 관공서 공휴일 (우주항공청 월력요항 · 관공서의 공휴일에 관한 규정, 대체공휴일 포함 · 임시공휴일 제외) — 2026~2028년 */
+  var HOLIDAYS = (function () {
+    var table = {
+      '2026': '0101 0216 0217 0218 0301 0302 0501 0505 0524 0525 0603 0606 0717 0815 0817 0924 0925 0926 1003 1005 1009 1225',
+      '2027': '0101 0206 0207 0208 0209 0301 0501 0503 0505 0513 0606 0717 0719 0815 0816 0914 0915 0916 1003 1004 1009 1011 1225 1227',
+      '2028': '0101 0126 0127 0128 0301 0412 0501 0502 0505 0606 0717 0815 1002 1003 1004 1005 1009 1225'
+    };
+    var set = {};
+    Object.keys(table).forEach(function (y) {
+      table[y].split(' ').forEach(function (md) { set[y + md] = true; });
+    });
+    return set;
+  })();
   var WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
 
   /* ---------- 저장소 (접근 불가 환경에서는 메모리로 대체) ---------- */
@@ -1629,9 +1643,11 @@
   var nf1 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 });
   var nf2 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
   var nf3 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 3 });
+  var nf4 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 4 });
   var nfP = new Intl.NumberFormat('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   function fmtWon(n) { return nf0.format(Math.round(Number(n) || 0)); }
   function fmtUnit(n) { return nf3.format(Math.round((Number(n) || 0) * 1000) / 1000); }
+  function fmtDecimal(n) { return nf4.format(Number(n) || 0); }
   function fmt1(n) { return nf1.format(Math.round((Number(n) || 0) * 10) / 10); }
   function fmt2(n) { return nf2.format(Math.round((Number(n) || 0) * 100) / 100); }
   function fmtP(n) { return nfP.format(Math.round((Number(n) || 0) * 10) / 10); }
@@ -1735,13 +1751,42 @@
   }
   function sanitizeTyping(str, allowDecimal) {
     var s = String(str).replace(/[^0-9.]/g, '');
-    if (!allowDecimal) return s.replace(/\./g, '');
     var i = s.indexOf('.');
-    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '');
-    return s;
+    if (i < 0) return s;
+    if (!allowDecimal) return s.slice(0, i); /* 정수 전용 칸: 소수점 이하 버림 (112.35 → 112) */
+    return s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '');
+  }
+  /* 입력 칸 정리: 정수 전용 칸에 '112.35'처럼 소수점을 치면 112로 자르고,
+     소수점 뒤에 이어 친 숫자가 다시 붙어 11235가 되지 않도록 blur·focus 전까지 잠근다. */
+  function sanitizeFieldInput(el, allowDecimal) {
+    var raw = String(el.value);
+    if (!allowDecimal) {
+      var lock = el._intLock;
+      if (lock != null) {
+        if (raw === lock) return raw;
+        if (lock !== '' && raw.indexOf(lock) === 0 && /^\d+$/.test(raw.slice(lock.length))) {
+          el.value = lock;
+          return lock;
+        }
+        el._intLock = null;
+      }
+      var digits = raw.replace(/[^0-9.]/g, '');
+      var dot = digits.indexOf('.');
+      if (dot >= 0) {
+        var head = dot === 0 ? '0' : digits.slice(0, dot);
+        el.value = head;
+        el._intLock = head;
+        return head;
+      }
+      if (digits !== raw) el.value = digits;
+      return digits;
+    }
+    var clean = sanitizeTyping(raw, true);
+    if (clean !== raw) el.value = clean;
+    return clean;
   }
   function formatInputValue(key, v) {
-    if (key === 'kw') return nf1.format(Number(v) || 0);
+    if (key === 'kw' || key === 'smp') return fmtDecimal(v);
     if (key === 'hours') return fmtHours(v);
     return nf0.format(Math.round(Number(v) || 0));
   }
@@ -1798,17 +1843,32 @@
       hh: d.getUTCHours(), mm: d.getUTCMinutes(), ss: d.getUTCSeconds(), wd: d.getUTCDay()
     };
   }
-  function nextOccurrence(day, now) {
+  /* 달력 기준일(공휴일·토요일 순연 포함) ms — item.rollover가 true인 항목만 순연 */
+  function occurrenceMs(item, y, m) {
+    var ms = Date.UTC(y, m - 1, item.day);
+    if (!item.rollover) return ms;
+    while (true) {
+      var DT = new Date(ms);
+      var WD = DT.getUTCDay();
+      var key = DT.getUTCFullYear() + pad2(DT.getUTCMonth() + 1) + pad2(DT.getUTCDate());
+      if (WD !== 0 && WD !== 6 && !HOLIDAYS[key]) return ms;
+      ms += 86400000;
+    }
+  }
+  function nextOccurrence(item, now) {
+    var todayMs = Date.UTC(now.y, now.m - 1, now.d);
     var y = now.y, m = now.m;
-    if (now.d > day) {
+    var ms = occurrenceMs(item, y, m);
+    while (ms < todayMs) {
       m += 1;
       if (m > 12) { m = 1; y += 1; }
+      ms = occurrenceMs(item, y, m);
     }
-    var endMs = Date.UTC(y, m - 1, day, 23, 59, 59) - KST_OFFSET;
-    var todayStart = Date.UTC(now.y, now.m - 1, now.d);
-    var diffDays = Math.round((Date.UTC(y, m - 1, day) - todayStart) / 86400000);
-    var wd = new Date(Date.UTC(y, m - 1, day)).getUTCDay();
-    return { y: y, m: m, d: day, diffDays: diffDays, endMs: endMs, wd: wd };
+    var dt = new Date(ms);
+    var oy = dt.getUTCFullYear(), om = dt.getUTCMonth() + 1, od = dt.getUTCDate(), wd = dt.getUTCDay();
+    var endMs = Date.UTC(oy, om - 1, od, 23, 59, 59) - KST_OFFSET;
+    var diffDays = Math.round((ms - todayMs) / 86400000);
+    return { y: oy, m: om, d: od, diffDays: diffDays, endMs: endMs, wd: wd, rolled: od !== item.day };
   }
   function ddayText(diffDays) { return diffDays === 0 ? 'D-DAY' : 'D-' + diffDays; }
   function countdownText(remainMs) {
@@ -1945,9 +2005,9 @@
   var CMP_DEFAULT = {
     spotTrend: -2,        /* 현물 합산 단가 연 변동률 (%) */
     recScenario: -3,      /* REC 추가 하락률 (%): 0 / -3 / -7 */
-    mode: 'fixed',        /* 'fixed' = 합산 고정단가 직접 입력, 'bid' = 입찰 낙찰가(SMP+1REC) 환산 */
-    fixedPrice: 146.9,    /* 원/kWh — 2026년 2차 공고 상한가(육지·2021~2026년 준공·SMP+1REC) 예시값 */
-    bidPrice: 146915,     /* 원/MWh — 같은 상한가 */
+    mode: 'bid',          /* 'bid' = 입찰 낙찰가(SMP+1REC) 환산 — Tab 1과 같은 REC 가중치를 적용해 현물과 같은 기준으로 비교 */
+    fixedPrice: 159.028,  /* 원/kWh — 상한가 146,915원/MWh를 가중치 1.2로 환산한 값 (Tab 1 기본 고정단가와 동일) */
+    bidPrice: 146915,     /* 원/MWh — 2026년 2차 공고 상한가(육지·2021~2026년 준공·SMP+1REC) */
     contractYears: 20,    /* 15 / 20 */
     degradation: 0.5      /* 패널 출력 저하율 (%/년) */
   };
@@ -2017,7 +2077,7 @@
     prevMonth: $('prevMonth'), nextMonth: $('nextMonth'), monthLabel: $('monthLabel'),
     progressFill: $('progressFill'), progressText: $('progressText'), checkList: $('checkList'),
     compareResetBtn: $('compareResetBtn'),
-    cmpSpotPrice: $('cmpSpotPrice'), cmpSpotSub: $('cmpSpotSub'),
+    cmpSpotPrice: $('cmpSpotPrice'), cmpSpotSub: $('cmpSpotSub'), cmpParityNote: $('cmpParityNote'),
     spotTrend: $('spotTrend'), spotTrendVal: $('spotTrendVal'), recScenarioSeg: $('recScenarioSeg'),
     ltModeSeg: $('ltModeSeg'), fixedPriceBlock: $('fixedPriceBlock'), bidPriceBlock: $('bidPriceBlock'),
     fixedPrice: $('fixedPrice'), bidPrice: $('bidPrice'), ltCalcNote: $('ltCalcNote'),
@@ -2026,7 +2086,7 @@
     cmpSpotMonthly: $('cmpSpotMonthly'), cmpLtMonthly: $('cmpLtMonthly'),
     cmpSpotUnit: $('cmpSpotUnit'), cmpLtUnit: $('cmpLtUnit'),
     cmpSpotBar: $('cmpSpotBar'), cmpLtBar: $('cmpLtBar'),
-    cmpLtTagYears: $('cmpLtTagYears'), cmpMonthlyDiff: $('cmpMonthlyDiff'),
+    cmpLtTagYears: $('cmpLtTagYears'), cmpMonthlyDiff: $('cmpMonthlyDiff'), cmpMonthlyFine: $('cmpMonthlyFine'),
     cmpBreakeven: $('cmpBreakeven'), cmpBreakevenSentence: $('cmpBreakevenSentence'), cmpBreakevenMargin: $('cmpBreakevenMargin'),
     cmpChart: $('cmpChart'), cmpChartCaption: $('cmpChartCaption'), cmpChartYears: $('cmpChartYears'), cmpChartNote: $('cmpChartNote'),
     toast: $('toast')
@@ -2180,18 +2240,18 @@
   });
   function bindFixedNum(el, key, allowDecimal, max, formatter) {
     el.addEventListener('focus', function () {
+      el._intLock = null;
       el.value = allowDecimal ? String(inputs[key]) : String(Math.round(inputs[key]));
     });
     el.addEventListener('input', function () {
-      var clean = sanitizeTyping(el.value, allowDecimal);
-      if (clean !== el.value) el.value = clean;
+      var clean = sanitizeFieldInput(el, allowDecimal);
       var n = parseNum(clean);
       if (n > max) n = max;
       inputs[key] = n;
       saveJSON(STORE.inputs, inputs);
       renderCalc();
     });
-    el.addEventListener('blur', function () { el.value = formatter(inputs[key]); });
+    el.addEventListener('blur', function () { el._intLock = null; el.value = formatter(inputs[key]); });
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
   }
   bindFixedNum(els.fixedBidPrice, 'fixedBidPrice', false, 1000000, fmtWon);
@@ -2199,16 +2259,15 @@
 
   ['kw', 'hours', 'smp', 'rec'].forEach(function (key) {
     var el = els[key];
-    el.addEventListener('focus', function () { el.value = String(inputs[key]); });
+    el.addEventListener('focus', function () { el._intLock = null; el.value = String(inputs[key]); });
     el.addEventListener('input', function () {
-      var allowDecimal = key === 'kw' || key === 'hours';
-      var clean = sanitizeTyping(el.value, allowDecimal);
-      if (clean !== el.value) el.value = clean;
+      var allowDecimal = key === 'kw' || key === 'hours' || key === 'smp';
+      var clean = sanitizeFieldInput(el, allowDecimal);
       inputs[key] = parseNum(clean);
       saveJSON(STORE.inputs, inputs);
       renderCalc();
     });
-    el.addEventListener('blur', function () { el.value = formatInputValue(key, inputs[key]); });
+    el.addEventListener('blur', function () { el._intLock = null; el.value = formatInputValue(key, inputs[key]); });
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
   });
 
@@ -2272,7 +2331,7 @@
     });
   });
 
-  /* ---------- 탭 1: 월 순수익 (실수령) ---------- */
+  /* ---------- 탭 1: 월 순수익 (세전 예상) ---------- */
   function renderNet() {
     var r = compute(inputs);
     var agencyCost = net.agency ? AGENCY_COST : 0;
@@ -2300,7 +2359,7 @@
     /* 거치 0년 · 원리금균등이면 기존 라벨 그대로 */
     els.netLoanLabel.textContent = '대출 원리금'
       + (isEqualP ? (hasGrace ? ' (상환 시작 후·첫 달)' : ' (첫 달)') : (hasGrace ? ' (상환 시작 후)' : ''));
-    els.netTotalBasis.textContent = hasGrace ? '(실수령, VAT 별도 · 상환 시작 후 기준)' : '(실수령, VAT 별도 기준)';
+    els.netTotalBasis.textContent = hasGrace ? '(세전 예상, VAT 별도 · 상환 시작 후 기준)' : '(세전 예상, VAT 별도 기준)';
 
     /* 거치 중 vs 상환 시작 후 월 순수익 비교 — 거치기간 > 0 이고 대출 원금 > 0 일 때만 */
     if (hasGrace) {
@@ -2316,7 +2375,7 @@
     }
 
     var clampedNote = plan.clamped
-      ? ' · 거치기간은 상환기간보다 짧아야 해 ' + nf0.format(plan.graceYears) + '년 기준으로 계산합니다'
+      ? ' · 거치기간은 전체 대출 기간보다 짧아야 해 ' + nf0.format(plan.graceYears) + '년 기준으로 계산합니다'
       : '';
 
     if (plan.valid && pmt > 0) {
@@ -2331,7 +2390,7 @@
           + clampedNote;
       } else if (hasGrace) {
         els.loanPmtPill.textContent = '월 ' + fmtWon(pmt) + '원';
-        els.loanNote.innerHTML = '원리금균등 상환 · 거치 ' + nf0.format(plan.graceYears) + '년(월 이자 <b>' + fmtWon(plan.gracePay) + '원</b>) → 상환 '
+        els.loanNote.innerHTML = '원리금균등 상환 · 거치 ' + nf0.format(plan.graceYears) + '년(월 이자 <b>' + fmtWon(plan.gracePay) + '원</b>) → 원금 상환 '
           + nf0.format(Math.round(plan.repayMonths / 12)) + '년 · 대출 ' + fmtWon(net.loanPrincipal) + '만 원 · 연 ' + nf2.format(net.loanRate)
           + '% → 상환 시작 후 월 <b>' + fmtWon(pmt) + '원</b>' + clampedNote;
       } else {
@@ -2342,10 +2401,10 @@
       }
     } else if ((Number(net.loanPrincipal) || 0) > 0 && !((Number(net.loanYears) || 0) > 0)) {
       els.loanPmtPill.textContent = '기간 확인';
-      els.loanNote.textContent = '상환 기간(년)을 입력하면 월 원리금을 계산합니다.';
+      els.loanNote.textContent = '전체 대출 기간(년)을 입력하면 월 원리금을 계산합니다.';
     } else {
       els.loanPmtPill.textContent = '대출 없음';
-      els.loanNote.textContent = '대출이 있으면 원금(만 원)·연 금리·상환 기간을 입력하세요. 원리금균등 방식으로 월 원리금을 자동 계산합니다.';
+      els.loanNote.textContent = '대출이 있으면 원금(만 원)·연 금리·전체 대출 기간(거치 포함)을 입력하세요. 원리금균등 방식으로 월 원리금을 자동 계산합니다.';
     }
   }
   function syncNetUI() {
@@ -2361,18 +2420,18 @@
   }
   function bindNetNum(el, key, allowDecimal, max, formatter) {
     el.addEventListener('focus', function () {
+      el._intLock = null;
       el.value = allowDecimal ? String(net[key]) : String(Math.round(net[key]));
     });
     el.addEventListener('input', function () {
-      var clean = sanitizeTyping(el.value, allowDecimal);
-      if (clean !== el.value) el.value = clean;
+      var clean = sanitizeFieldInput(el, allowDecimal);
       var n = parseNum(clean);
       if (n > max) n = max;
       net[key] = n;
       saveJSON(STORE.netcost, net);
       renderNet();
     });
-    el.addEventListener('blur', function () { el.value = formatter(net[key]); });
+    el.addEventListener('blur', function () { el._intLock = null; el.value = formatter(net[key]); });
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
   }
   bindNetNum(els.otherCost, 'otherCost', false, 100000000, fmtWon);
@@ -2677,29 +2736,31 @@
   }
 
   els.logKwh.addEventListener('focus', function () {
+    els.logKwh._intLock = null;
     if (logDraft.kwh > 0) els.logKwh.value = String(logDraft.kwh);
   });
   els.logKwh.addEventListener('input', function () {
-    var clean = sanitizeTyping(els.logKwh.value, true);
-    if (clean !== els.logKwh.value) els.logKwh.value = clean;
+    var clean = sanitizeFieldInput(els.logKwh, true);
     logDraft.kwh = parseNum(clean);
     renderLogPreview(compute(inputs));
   });
   els.logKwh.addEventListener('blur', function () {
+    els.logKwh._intLock = null;
     if (logDraft.kwh > 0) els.logKwh.value = nf2.format(logDraft.kwh);
   });
   els.logKwh.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); els.logKwh.blur(); } });
 
   els.logRev.addEventListener('focus', function () {
+    els.logRev._intLock = null;
     if (logDraft.revenue > 0) els.logRev.value = String(Math.round(logDraft.revenue));
   });
   els.logRev.addEventListener('input', function () {
-    var clean = sanitizeTyping(els.logRev.value, false);
-    if (clean !== els.logRev.value) els.logRev.value = clean;
+    var clean = sanitizeFieldInput(els.logRev, false);
     logDraft.revenue = parseNum(clean);
     renderLogPreview(compute(inputs));
   });
   els.logRev.addEventListener('blur', function () {
+    els.logRev._intLock = null;
     if (logDraft.revenue > 0) els.logRev.value = fmtWon(logDraft.revenue);
   });
   els.logRev.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); els.logRev.blur(); } });
@@ -2884,9 +2945,15 @@
     var done = 0;
 
     SCHEDULE.forEach(function (item) {
-      var occ = nextOccurrence(item.day, now);
+      var occ = nextOccurrence(item, now);
       var checked = !!mc[item.key];
       if (checked) done += 1;
+
+      /* 보기 중인 달의 실제 기준일 — 휴일·토요일이면 순연된 날짜 */
+      var vdt = new Date(occurrenceMs(item, vm.y, vm.m));
+      var vd = vdt.getUTCDate(), vwd = vdt.getUTCDay();
+      var baseWd = new Date(Date.UTC(vm.y, vm.m - 1, item.day)).getUTCDay();
+      var viewRolled = vd !== item.day;
 
       var li = document.createElement('li');
       li.className = 'check-item' + (checked ? ' is-done' : '');
@@ -2913,7 +2980,7 @@
       title.textContent = item.title;
       var note = document.createElement('span');
       note.className = 'check-note';
-      note.textContent = item.note;
+      note.textContent = item.note + (viewRolled ? ' · 이 달은 ' + vm.m + '월 ' + item.day + '일(' + WEEKDAY[baseWd] + ') → ' + vd + '일(' + WEEKDAY[vwd] + ')로 순연' : '');
       text.appendChild(title);
       text.appendChild(note);
 
@@ -2925,7 +2992,7 @@
       chip.className = 'day-chip';
       var dayNum = document.createElement('span');
       dayNum.className = 'day-num';
-      dayNum.textContent = item.day + '일';
+      dayNum.textContent = viewRolled ? vd + '일(' + WEEKDAY[vwd] + ')' : item.day + '일';
       var dd = document.createElement('span');
       dd.className = 'dday-chip' + (occ.diffDays === 0 ? ' is-today' : '');
       dd.textContent = ddayText(occ.diffDays);
@@ -2952,7 +3019,7 @@
 
     var nearest = null;
     SCHEDULE.forEach(function (item) {
-      var occ = nextOccurrence(item.day, now);
+      var occ = nextOccurrence(item, now);
       occ.item = item;
       if (!nearest || occ.diffDays < nearest.diffDays) nearest = occ;
     });
@@ -2960,7 +3027,9 @@
     els.nextDday.textContent = ddayText(nearest.diffDays);
     els.nextDday.classList.toggle('is-today', nearest.diffDays === 0);
     els.nextTitle.textContent = nearest.item.title;
-    els.nextDate.textContent = nearest.y + '년 ' + nearest.m + '월 ' + nearest.d + '일 (' + WEEKDAY[nearest.wd] + ')';
+    var nearestBaseWd = new Date(Date.UTC(nearest.y, nearest.m - 1, nearest.item.day)).getUTCDay();
+    els.nextDate.textContent = nearest.y + '년 ' + nearest.m + '월 ' + nearest.d + '일 (' + WEEKDAY[nearest.wd] + ')'
+      + (nearest.rolled ? ' · ' + nearest.item.day + '일(' + WEEKDAY[nearestBaseWd] + ')이 토·공휴일이라 다음 영업일로 순연' : '');
     els.nextCountdown.textContent = countdownText(nearest.endMs - nowMs);
     els.tabDdayBadge.textContent = ddayText(nearest.diffDays);
     els.tabDdayBadge.classList.toggle('is-today', nearest.diffDays === 0);
@@ -3147,8 +3216,12 @@
     var m = computeCompare(inputs, cmp);
 
     els.cmpSpotPrice.textContent = fmtP(m.spotP1);
-    els.cmpSpotSub.textContent = 'SMP ' + fmt1(inputs.smp) + '원 + REC ' + fmtWon(inputs.rec) + '원 × 가중치 ' + fmtWeight(inputs.weight)
+    els.cmpSpotSub.textContent = 'SMP ' + fmtDecimal(inputs.smp) + '원 + REC ' + fmtWon(inputs.rec) + '원 × 가중치 ' + fmtWeight(inputs.weight)
       + ' = ' + fmtP(m.recEff) + '원/kWh · ' + fmt1(inputs.kw) + 'kW · ' + fmt1(inputs.hours) + 'h · ' + inputs.days + '일';
+    els.cmpParityNote.textContent = '비교 기준: 현물·장기계약 모두 Tab 1의 REC 가중치 ' + fmtWeight(inputs.weight) + '를 같은 값으로 적용 · '
+      + (cmp.mode === 'bid'
+        ? '장기계약 상한가 ' + fmtWon(cmp.bidPrice) + '원/MWh(SMP+1REC) × 가중치 ' + fmtWeight(inputs.weight) + ' = 합산 ' + fmtUnit(m.fixedPerKwh) + '원/kWh'
+        : '장기계약 합산 고정단가 직접 입력 ' + fmtUnit(m.fixedPerKwh) + '원/kWh');
     els.spotTrendVal.textContent = fmtSignedPct(cmp.spotTrend);
     els.spotTrend.style.setProperty('--range-pct', (((cmp.spotTrend + 10) / 15) * 100).toFixed(1) + '%');
 
@@ -3160,6 +3233,8 @@
     }
 
     els.cmpBasisPill.textContent = fmt1(inputs.kw) + 'kW · ' + fmt1(inputs.hours) + 'h · ' + inputs.days + '일';
+    els.cmpMonthlyFine.textContent = '첫해(1년차) 발전량 기준 · 부가세(VAT) 별도 · 공급가액 기준 · 현물·장기 동일 가중치 ' + fmtWeight(inputs.weight)
+      + (cmp.mode === 'bid' ? ' · 장기 상한가 ' + fmtWon(cmp.bidPrice) + '원/MWh 환산 ' + fmtUnit(m.fixedPerKwh) + '원/kWh' : ' · 합산 고정단가 직접 입력 ' + fmtUnit(m.fixedPerKwh) + '원/kWh');
     els.cmpSpotMonthly.textContent = fmtWon(m.spotMonthly);
     els.cmpLtMonthly.textContent = fmtWon(m.ltMonthly);
     els.cmpSpotMonthly.parentElement.classList.toggle('is-tight', els.cmpSpotMonthly.textContent.length > 9);
@@ -3253,7 +3328,7 @@
     var isBid = cmp.mode === 'bid';
     els.fixedPriceBlock.hidden = isBid;
     els.bidPriceBlock.hidden = !isBid;
-    if (document.activeElement !== els.fixedPrice) els.fixedPrice.value = nf1.format(cmp.fixedPrice);
+    if (document.activeElement !== els.fixedPrice) els.fixedPrice.value = fmtUnit(cmp.fixedPrice);
     if (document.activeElement !== els.bidPrice) els.bidPrice.value = fmtWon(cmp.bidPrice);
     if (document.activeElement !== els.degradation) els.degradation.value = nf1.format(cmp.degradation);
   }
@@ -3289,21 +3364,21 @@
   });
   function bindCompareNum(el, key, allowDecimal, max, formatter) {
     el.addEventListener('focus', function () {
+      el._intLock = null;
       el.value = allowDecimal ? String(cmp[key]) : String(Math.round(cmp[key]));
     });
     el.addEventListener('input', function () {
-      var clean = sanitizeTyping(el.value, allowDecimal);
-      if (clean !== el.value) el.value = clean;
+      var clean = sanitizeFieldInput(el, allowDecimal);
       var n = parseNum(clean);
       if (n > max) n = max;
       cmp[key] = n;
       saveJSON(STORE.compare, cmp);
       renderCompare();
     });
-    el.addEventListener('blur', function () { el.value = formatter(cmp[key]); });
+    el.addEventListener('blur', function () { el._intLock = null; el.value = formatter(cmp[key]); });
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
   }
-  bindCompareNum(els.fixedPrice, 'fixedPrice', true, 1000, function (v) { return nf1.format(v); });
+  bindCompareNum(els.fixedPrice, 'fixedPrice', true, 1000, fmtUnit);
   bindCompareNum(els.bidPrice, 'bidPrice', false, 1000000, function (v) { return fmtWon(v); });
   bindCompareNum(els.degradation, 'degradation', true, 10, function (v) { return nf1.format(v); });
   els.compareResetBtn.addEventListener('click', function () {
