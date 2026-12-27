@@ -7,7 +7,7 @@
  *  · 정적 파일을 바꿔 배포할 때는 CACHE_VERSION 숫자를 올린다.
  *  · 모든 경로는 상대 경로(./) — https://solar.ojiraper.co.kr/ 루트·하위 경로 모두에서 동작.
  */
-var CACHE_VERSION = "v3";
+var CACHE_VERSION = "v4";
 var CACHE_NAME = "solar-calc-" + CACHE_VERSION;
 var CACHE_PREFIX = "solar-calc-";
 
