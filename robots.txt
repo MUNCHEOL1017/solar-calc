@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 배포 주소: https://solar.ojiraper.co.kr/ (GitHub Pages · 커스텀 도메인)
+Sitemap: https://solar.ojiraper.co.kr/sitemap.xml

@@ -1,0 +1,3346 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="description" content="태양광 발전소 월 예상 수익(SMP·REC)·월 순수익(실수령) 계산, 현물 vs 장기계약 비교, 월별 실적 기록장, 세금계산서·인증서·안전검사 마감 D-Day를 계산하는 무료 도구">
+<title>솔라계산기 · 태양광 월 예상 수익 · 세금계산서 마감</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 솔라계산기 독립 웹·PWA — 배포 주소 https://solar.ojiraper.co.kr/ (GitHub Pages · 커스텀 도메인) -->
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://solar.ojiraper.co.kr/">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="솔라계산기">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="솔라계산기">
+<meta property="og:title" content="솔라계산기 · 태양광 월 예상 수익 · 세금계산서 마감">
+<meta property="og:description" content="태양광 발전소 월 예상 수익(SMP·REC)·월 순수익(실수령) 계산, 현물 vs 장기계약 비교, 월별 실적 기록장, 세금계산서·인증서·안전검사 마감 D-Day를 계산하는 무료 도구">
+<meta property="og:url" content="https://solar.ojiraper.co.kr/">
+<meta property="og:image" content="https://solar.ojiraper.co.kr/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="솔라계산기 — 태양광 월 예상 수익 · 세금계산서 마감 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="솔라계산기 · 태양광 월 예상 수익 · 세금계산서 마감">
+<meta name="twitter:description" content="태양광 발전소 월 예상 수익(SMP·REC)·월 순수익(실수령) 계산, 현물 vs 장기계약 비교, 월별 실적 기록장, 세금계산서·인증서·안전검사 마감 D-Day를 계산하는 무료 도구">
+<meta name="twitter:image" content="https://solar.ojiraper.co.kr/assets/og-image.png">
+<style>
+  :root {
+    --bg: #f2f4f7;
+    --surface: #ffffff;
+    --surface-2: #f7f8fa;
+    --text: #191f28;
+    --text-2: #4e5968;
+    --text-3: #737e8c;
+    --line: #e5e8eb;
+    --line-strong: #cdd3da;
+    --brand: #3182f6;
+    --brand-ink: #ffffff;
+    --brand-weak: #e8f3ff;
+    --brand-strong: #1b64da;
+    --sun: #ff8a00;
+    --sun-weak: #fff3df;
+    --sun-strong: #b45309;
+    --ok: #12b76a;
+    --ok-weak: #e7f8f0;
+    --danger: #e5484d;
+    --danger-weak: #ffe9e9;
+    --tab-active-bg: #ffffff;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .05);
+    --radius: 20px;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --surface: #191c22;
+      --surface-2: #20242c;
+      --text: #f2f4f6;
+      --text-2: #c3c9d2;
+      --text-3: #95a0ae;
+      --line: #2a2f38;
+      --line-strong: #3d4450;
+      --brand: #4c8dff;
+      --brand-ink: #0d1524;
+      --brand-weak: #17263f;
+      --brand-strong: #8ab8ff;
+      --sun: #ffa53d;
+      --sun-weak: #2d2416;
+      --sun-strong: #ffb45c;
+      --ok: #34d399;
+      --ok-weak: #12291f;
+      --danger: #ff6b6f;
+      --danger-weak: #3a1d1f;
+      --tab-active-bg: #2c3440;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .28);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  .app {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .hero { display: flex; align-items: center; gap: 12px; padding: 4px 4px 16px; }
+  .hero-icon {
+    flex: none;
+    width: 46px; height: 46px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ffb020, #ff7a00);
+    display: grid; place-items: center;
+    box-shadow: 0 6px 16px rgba(255, 138, 0, .28);
+  }
+  .hero-icon svg { display: block; }
+  .hero h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+  .hero p { margin: 3px 0 0; font-size: 13px; font-weight: 500; color: var(--text-3); }
+  .nowrap { white-space: nowrap; }
+
+  /* Tabs */
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    margin: 0 0 14px;
+    padding: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .tab {
+    min-width: 0;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    padding: 0 4px;
+    white-space: nowrap;
+    letter-spacing: -.02em;
+    transition: background .18s, color .18s, box-shadow .18s;
+  }
+  .tab.is-active { background: var(--tab-active-bg); color: var(--text); box-shadow: 0 1px 4px rgba(15, 23, 42, .12); }
+  .tab-dday-tab { flex-direction: column; gap: 0; line-height: 1.15; }
+  .tab-dday {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--brand-weak);
+    color: var(--brand-strong);
+    font-size: 10.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .tab-dday.is-today { background: var(--danger); color: #fff; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .card h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+  .text-btn {
+    border: 0;
+    background: transparent;
+    color: var(--brand);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .text-btn:active { background: var(--brand-weak); }
+
+  /* Inputs */
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field-label { font-size: 12.5px; font-weight: 600; color: var(--text-3); }
+  .input-wrap {
+    display: flex; align-items: center; gap: 5px;
+    height: 50px;
+    padding: 0 11px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    transition: border-color .15s, background .15s;
+  }
+  .input-wrap:focus-within { border-color: var(--brand); background: var(--surface); }
+  .input-wrap input {
+    flex: 1; min-width: 0; width: 100%;
+    height: 100%;
+    border: 0; outline: 0;
+    background: transparent;
+    padding: 0;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .unit { flex: none; font-size: 11.5px; font-weight: 600; color: var(--text-3); white-space: nowrap; }
+
+  .field-block { margin-top: 14px; }
+  .contract-block { margin-top: 0; margin-bottom: 14px; }
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+    padding: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .seg-btn {
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-2);
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    transition: background .15s, color .15s;
+  }
+  .seg-btn[aria-pressed="true"] { background: var(--brand); color: #fff; box-shadow: 0 2px 8px rgba(49, 130, 246, .28); }
+  .seg.seg-3 { grid-template-columns: repeat(3, 1fr); }
+  .seg.seg-2 { grid-template-columns: repeat(2, 1fr); }
+  .seg-btn-2l {
+    height: 52px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    line-height: 1.15;
+    font-size: 13.5px;
+  }
+  .seg-btn-2l small { font-size: 10px; font-weight: 600; opacity: .82; font-variant-numeric: tabular-nums; }
+  .field-label small { font-size: 11px; font-weight: 500; color: var(--text-3); }
+
+  /* Result */
+  .basis-pill {
+    flex: none;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text-3);
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .rows { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .row dt { font-size: 14px; font-weight: 500; color: var(--text-2); }
+  .row dd { margin: 0; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .row-note { margin: 5px 0 0; font-size: 11.5px; color: var(--text-3); text-align: right; font-variant-numeric: tabular-nums; line-height: 1.4; }
+  .divider { height: 1px; background: var(--line); margin: 14px 0; }
+  .total-box {
+    margin-top: 14px;
+    padding: 15px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--brand-weak), var(--sun-weak));
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .total-label { font-size: 13px; font-weight: 700; color: var(--text-2); }
+  .total-label small { font-size: 11.5px; font-weight: 500; color: var(--text-3); }
+  .total-value { font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .total-value small { margin-left: 3px; font-size: 16px; font-weight: 700; }
+  .fineprint { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-3); }
+
+  /* Plants */
+  .count-pill {
+    flex: none;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text-3);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .save-form { display: flex; gap: 8px; }
+  .save-form input {
+    flex: 1; min-width: 0;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    font-size: 15px;
+    font-weight: 600;
+    outline: 0;
+  }
+  .save-form input::placeholder { color: var(--text-3); font-weight: 500; }
+  .save-form input:focus { border-color: var(--brand); background: var(--surface); }
+  .btn-primary {
+    flex: none;
+    height: 46px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 13px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .btn-primary:active { transform: translateY(1px); }
+  .form-msg { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.45; color: var(--danger); font-weight: 600; }
+  .form-msg:empty { display: none; }
+  .plant-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .plant { display: flex; align-items: stretch; gap: 6px; }
+  .plant-load {
+    flex: 1; min-width: 0;
+    display: flex; flex-direction: column; gap: 2px;
+    text-align: left;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+    transition: background .15s, border-color .15s;
+  }
+  .plant-load:active { background: var(--brand-weak); border-color: var(--brand); }
+  .plant-title { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .plant-name { flex: 0 1 auto; min-width: 0; font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plant-badge {
+    flex: none; padding: 1px 6px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; line-height: 1.45; white-space: nowrap;
+  }
+  .plant-badge.is-spot { background: var(--brand-weak); color: var(--brand-strong); }
+  .plant-badge.is-fixed { background: var(--sun-weak); color: var(--sun-strong); }
+  .plant-meta { font-size: 12.5px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plant-params { font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plant-del {
+    flex: none;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .plant-del:active { background: var(--danger-weak); }
+  .empty { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-3); }
+
+  /* D-Day */
+  .today-line { margin: 0 0 12px; font-size: 12.5px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .next-top { display: flex; align-items: center; gap: 14px; }
+  .dday-big {
+    flex: none;
+    min-width: 98px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: var(--brand-weak);
+    color: var(--brand);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .dday-big.is-today { background: var(--danger); color: #fff; }
+  .next-info { min-width: 0; }
+  .next-title { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.35; }
+  .next-date { margin: 3px 0 0; font-size: 13px; font-weight: 500; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .countdown {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .01em;
+  }
+
+  .month-nav {
+    display: flex; align-items: center; gap: 2px;
+    padding: 2px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .month-nav button {
+    height: 32px;
+    border: 0;
+    background: transparent;
+    border-radius: 9px;
+    color: var(--text-2);
+    display: grid; place-items: center;
+  }
+  .month-nav button:active { background: var(--brand-weak); }
+  .month-nav .month-arrow { width: 30px; font-size: 18px; line-height: 1; }
+  .month-nav .month-label { padding: 0 4px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .progress { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: var(--ok); border-radius: 999px; transition: width .25s ease; }
+  .progress-text { flex: none; font-size: 12px; font-weight: 700; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .check-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 10px 10px 6px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+    transition: background .15s;
+  }
+  .check-item.is-done { background: var(--surface); }
+  .check-main {
+    position: relative;
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 10px;
+    padding: 2px;
+    cursor: pointer;
+  }
+  .check-main input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .check-box {
+    flex: none;
+    width: 26px; height: 26px;
+    border-radius: 9px;
+    border: 2px solid var(--line-strong);
+    background: var(--surface);
+    display: grid; place-items: center;
+    transition: background .15s, border-color .15s;
+  }
+  .check-box::after {
+    content: "";
+    width: 12px; height: 7px;
+    border-left: 2.5px solid #fff;
+    border-bottom: 2.5px solid #fff;
+    transform: rotate(-45deg) translate(1px, -1px) scale(0);
+    transition: transform .15s;
+  }
+  .check-main input:checked + .check-box { background: var(--ok); border-color: var(--ok); }
+  .check-main input:checked + .check-box::after { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+  .check-main input:focus-visible + .check-box { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .check-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .check-title { font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .check-note { font-size: 11.5px; font-weight: 500; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .check-main input:checked ~ .check-text .check-title { color: var(--text-3); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .day-chip { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; padding-right: 4px; }
+  .day-num { font-size: 12px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .dday-chip {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--brand-weak);
+    color: var(--brand);
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+  .dday-chip.is-today { background: var(--danger-weak); color: var(--danger); }
+
+  /* ===== 일평균 발전시간 프리셋 (지역·계절) ===== */
+  .preset-block { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .preset-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .preset-note {
+    padding: 2px 8px; border-radius: 999px;
+    background: var(--sun-weak); color: var(--sun-strong);
+    font-size: 10.5px; font-weight: 700; white-space: nowrap;
+  }
+  .preset-row { margin-top: 10px; }
+  .preset-row-label { margin-bottom: 5px; font-size: 12px; font-weight: 700; color: var(--text-3); }
+  .preset-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .preset-chip {
+    min-width: 0; height: 46px; padding: 2px 1px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    border: 1px solid var(--line); border-radius: 11px;
+    background: var(--surface-2); color: var(--text-2);
+    font-size: 11.5px; font-weight: 700; line-height: 1.15; white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .preset-chip small { font-size: 9.5px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .preset-chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 2px 8px rgba(49, 130, 246, .25); }
+  .preset-chip[aria-pressed="true"] small { color: rgba(255, 255, 255, .88); }
+  .preset-foot { margin: 9px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--text-3); }
+
+  /* ===== 월 순수익 (실수령) ===== */
+  .cost-group { padding: 13px 14px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
+  .cost-group + .cost-group { margin-top: 10px; }
+  .cost-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+  .cost-group-head .field-label { margin: 0; }
+  .lock-pill, .opt-pill {
+    flex: none; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap;
+  }
+  .lock-pill { background: var(--brand-weak); color: var(--brand-strong); }
+  .opt-pill { background: var(--sun-weak); color: var(--sun-strong); }
+  .cost-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--line); }
+  .cost-item:first-of-type { border-top: 0; padding-top: 0; }
+  .cost-name { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 14px; font-weight: 600; color: var(--text-2); }
+  .cost-amount { flex: none; font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lock-badge {
+    display: inline-block; padding: 1px 6px; border-radius: 6px;
+    background: var(--brand); color: #fff; font-size: 10px; font-weight: 800; line-height: 1.4; white-space: nowrap;
+  }
+  .cost-subtotal {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 6px; padding-top: 9px; border-top: 1px solid var(--line);
+    font-size: 13px; font-weight: 800; color: var(--text-2); font-variant-numeric: tabular-nums;
+  }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 0 4px; }
+  .toggle-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .toggle-title { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .toggle-sub { font-size: 12px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .opt-badge {
+    display: inline-block; padding: 1px 6px; border-radius: 6px;
+    background: var(--sun); color: #fff; font-size: 10px; font-weight: 800; line-height: 1.4; white-space: nowrap;
+  }
+  .switch { position: relative; flex: none; width: 54px; height: 34px; }
+  .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .switch-track {
+    position: absolute; inset: 2px 0; border-radius: 999px;
+    background: var(--line-strong); transition: background .18s; pointer-events: none;
+  }
+  .switch-track::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); transition: transform .18s;
+  }
+  .switch input:checked + .switch-track { background: var(--brand); }
+  .switch input:checked + .switch-track::after { transform: translateX(20px); }
+  .switch input:focus-visible + .switch-track { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  .kakao-helper {
+    margin: 10px 0 0; padding: 11px 12px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+    border-radius: 13px; background: var(--surface); border: 1px dashed var(--line-strong);
+  }
+  .kakao-helper-q { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--text-2); word-break: keep-all; }
+  .kakao-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 36px; padding: 0 13px; border-radius: 10px;
+    background: var(--sun-weak); color: var(--sun-strong); border: 1px solid var(--sun);
+    font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap;
+  }
+  .kakao-btn:active { transform: translateY(1px); }
+  .net-fields { margin-top: 10px; }
+  .net-receipt { margin-top: 14px; padding: 14px 15px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
+  .net-receipt .divider { margin: 11px 0; }
+  .net-receipt .row dt { font-size: 13.5px; }
+  .net-receipt .row dd { font-size: 15px; }
+  .net-receipt .row.is-strong dt { font-weight: 700; color: var(--text); }
+  .net-receipt .row.is-strong dd { font-weight: 800; }
+  .net-annual { margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .net-annual b { font-weight: 800; }
+
+  /* ===== 기록장 ===== */
+  .btn-block { width: 100%; margin-top: 12px; }
+  .input-wrap input.input-plain { text-align: left; font-size: 15px; font-weight: 700; }
+  .log-compare {
+    margin-top: 12px; padding: 12px 13px; border-radius: 14px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 600; line-height: 1.55; color: var(--text-2); font-variant-numeric: tabular-nums;
+  }
+  .log-compare p { margin: 0; }
+  .log-compare p + p { margin-top: 4px; }
+  .log-compare b { font-weight: 800; color: var(--text); }
+  .log-compare .is-up b { color: var(--ok); }
+  .log-compare .is-down b { color: var(--danger); }
+  .log-compare .is-idle { color: var(--text-3); font-weight: 500; }
+  .log-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .log-item { padding: 12px 13px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+  .log-item-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .log-item-month { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .log-item-month small { margin-left: 4px; font-size: 11.5px; font-weight: 600; color: var(--text-3); }
+  .log-item-rev { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .log-bar-track { height: 8px; margin-top: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .log-bar-track i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--brand); transition: width .2s; }
+  .log-item-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px; flex-wrap: wrap; }
+  .log-item-actual { font-size: 11.5px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .err-chip {
+    flex: none; padding: 2px 7px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap;
+    background: var(--surface); border: 1px solid var(--line); color: var(--text-2);
+  }
+  .err-chip.is-up { background: var(--ok-weak); color: var(--ok); border-color: var(--ok); }
+  .err-chip.is-down { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); }
+  .log-item-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
+  }
+  .log-item-exp { flex: 1; min-width: 0; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .log-del, .exp-del {
+    flex: none; padding: 5px 10px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--danger); font-size: 12px; font-weight: 700;
+  }
+  .log-del:active, .exp-del:active { background: var(--danger-weak); }
+  .log-more { margin: 8px 0 0; font-size: 11.5px; color: var(--text-3); }
+
+  /* ===== 인증서 · 안전검사 만료 D-Day ===== */
+  .field-wide { grid-column: 1 / -1; }
+  .expiry-form .field-grid { gap: 10px; }
+  .expiry-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .exp-item { padding: 12px 13px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+  .exp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .exp-plant { font-size: 14.5px; font-weight: 800; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .exp-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--line); }
+  .exp-label { flex: none; width: 84px; font-size: 12px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+  .exp-date { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .exp-chip {
+    flex: none; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.45;
+    background: var(--brand-weak); color: var(--brand-strong); border: 1px solid transparent;
+  }
+  .exp-chip.is-ok { background: var(--surface); color: var(--text-2); border-color: var(--line); }
+  .exp-chip.is-warn { background: var(--sun-weak); color: var(--sun-strong); border-color: var(--sun); }
+  .exp-chip.is-urgent { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); }
+  .exp-chip.is-expired { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .exp-chip.is-none { background: transparent; color: var(--text-3); border-color: var(--line); font-weight: 600; }
+
+  /* Footer */
+  .footer {
+    margin-top: 22px;
+    padding: 4px 0;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .footer p { margin: 0; font-weight: 600; }
+  .footer a { padding: 6px 8px; color: var(--text-3); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 50;
+    max-width: calc(100vw - 40px);
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: #191f28;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity .2s, transform .2s;
+  }
+  .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-color-scheme: dark) {
+    .toast { background: #f2f4f6; color: #191f28; }
+  }
+
+  /* ===== 비교 탭 (현물 vs 장기계약) ===== */
+  .link-box {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .link-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .link-label { font-size: 13px; font-weight: 700; color: var(--text-2); }
+  .link-label small { font-size: 11px; font-weight: 500; color: var(--text-3); margin-left: 2px; }
+  .link-value { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--brand-strong); white-space: nowrap; letter-spacing: -.01em; }
+  .link-sub { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  .range-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .range-val { font-size: 19px; font-weight: 800; color: var(--brand-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .range {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 44px; margin: 2px 0 0; padding: 0;
+    background: transparent; cursor: pointer; touch-action: pan-y;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 8px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--brand) var(--range-pct, 53.3%), var(--line) var(--range-pct, 53.3%));
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 26px; height: 26px; margin-top: -9px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2.5px solid var(--brand);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .18);
+  }
+  .range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--line); }
+  .range::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--brand); }
+  .range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 2.5px solid var(--brand); }
+  .range:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 8px; }
+  .range-scale { display: flex; justify-content: space-between; margin-top: -4px; font-size: 11px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  .sub-head { margin: 0 0 2px; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
+  .assume-line { margin: 8px 2px 0; font-size: 11.5px; line-height: 1.55; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .assume-line b { color: var(--text-2); font-weight: 700; }
+
+  .cmp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cmp-tile {
+    display: flex; flex-direction: column; gap: 3px;
+    min-width: 0;
+    padding: 13px 12px 12px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--line);
+  }
+  .cmp-tile-spot { background: var(--brand-weak); border-color: var(--brand); }
+  .cmp-tile-lt { background: var(--sun-weak); border-color: var(--sun); }
+  .cmp-tag { display: flex; align-items: baseline; gap: 4px; font-size: 12.5px; font-weight: 800; color: var(--text-2); }
+  .cmp-tag small { font-size: 11px; font-weight: 700; opacity: .85; }
+  .cmp-tile-spot .cmp-tag { color: var(--brand-strong); }
+  .cmp-tile-lt .cmp-tag { color: var(--sun-strong); }
+  .cmp-big {
+    display: flex; align-items: baseline; gap: 2px;
+    min-width: 0;
+    font-size: clamp(15px, 4.6vw, 21px);
+    font-weight: 800; letter-spacing: -.02em; line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .cmp-big.is-tight { font-size: clamp(13px, 3.9vw, 18px); }
+  .cmp-big small { font-size: 12px; font-weight: 700; color: var(--text-2); }
+  .cmp-sub { font-size: 11.5px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmp-bar { display: block; height: 6px; margin-top: 5px; border-radius: 999px; background: rgba(128, 128, 128, .2); overflow: hidden; }
+  .cmp-bar i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--brand); transition: width .2s ease; }
+  .cmp-tile-lt .cmp-bar i { background: var(--sun-strong); }
+  .cmp-verdict {
+    margin: 12px 0 0;
+    padding: 11px 13px;
+    border-radius: 13px;
+    background: var(--surface-2);
+    font-size: 13.5px; font-weight: 700; line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  .cmp-verdict.is-spot { background: var(--brand-weak); color: var(--brand-strong); }
+  .cmp-verdict.is-lt { background: var(--sun-weak); color: var(--sun-strong); }
+
+  .cmp-period { padding: 12px 0; border-top: 1px solid var(--line); }
+  .cmp-period:first-of-type { border-top: 0; padding-top: 0; }
+  .cmp-period.is-strong {
+    margin-top: 2px; padding: 14px;
+    border-top: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--brand-weak), var(--sun-weak));
+  }
+  .cmp-period-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .cmp-period-name { font-size: 13px; font-weight: 800; color: var(--text-2); }
+  .cmp-chip {
+    padding: 3px 9px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; line-height: 1.4;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+    border: 1px solid var(--line);
+  }
+  .cmp-chip.is-spot { background: var(--surface); color: var(--brand-strong); border-color: var(--brand); }
+  .cmp-chip.is-lt { background: var(--surface); color: var(--sun-strong); border-color: var(--sun); }
+  .cmp-chip.is-tie { background: var(--surface-2); color: var(--text-3); }
+  .cmp-vals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cmp-val {
+    display: flex; flex-direction: column; gap: 1px; min-width: 0;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .cmp-period.is-strong .cmp-val { background: var(--surface); }
+  .cmp-val-l { font-size: 11px; font-weight: 700; color: var(--text-3); }
+  .cmp-val-n { font-size: clamp(13px, 3.9vw, 16px); font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cmp-val-spot .cmp-val-l { color: var(--brand-strong); }
+  .cmp-val-lt .cmp-val-l { color: var(--sun-strong); }
+  .cmp-val-spot.is-win { border-color: var(--brand); }
+  .cmp-val-lt.is-win { border-color: var(--sun); }
+
+  .breakeven-box { margin-top: 0; }
+  .breakeven-sentence { margin: 12px 0 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .breakeven-sentence b { color: var(--brand-strong); font-variant-numeric: tabular-nums; }
+  .breakeven-margin { margin: 6px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+  .chart-legend { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; font-size: 12px; font-weight: 700; color: var(--text-2); }
+  .lg { display: inline-flex; align-items: center; gap: 6px; }
+  .lg i { display: inline-block; width: 14px; height: 4px; border-radius: 999px; }
+  .lg-spot i { background: var(--brand); }
+  .lg-lt i { background: var(--sun-strong); }
+  .chart-wrap { width: 100%; min-width: 0; }
+  .chart-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart-tick { fill: var(--text-3); font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .chart-grid { stroke: var(--line); stroke-width: 1; }
+  .chart-line-spot { fill: none; stroke: var(--brand); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .chart-line-lt { fill: none; stroke: var(--sun-strong); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .chart-dot-spot { fill: var(--brand); }
+  .chart-dot-lt { fill: var(--sun-strong); }
+  .chart-cross-line { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 3 3; }
+  .chart-cross-dot { fill: var(--surface); stroke: var(--text); stroke-width: 2.2; }
+  .chart-cross-label { fill: var(--text); font-size: 11px; font-weight: 800; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+  .chart-caption { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+  .note-list { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.55; color: var(--text-2); }
+  .note-list li::marker { color: var(--text-3); }
+  .disclaimer {
+    margin: 12px 0 0; padding: 11px 12px;
+    border-radius: 12px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    font-size: 12px; font-weight: 600; line-height: 1.55; color: var(--text-2);
+  }
+
+  /* ===== 대출 거치기간 · 상환 방식 (v2) ===== */
+  .loan-method { margin-top: 10px; }
+  .loan-compare {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px;
+    margin-top: 10px;
+  }
+  .loan-compare-cell {
+    min-width: 0; padding: 10px 10px 9px; border-radius: 13px;
+    background: var(--surface); border: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 1px;
+  }
+  .loan-compare-cell.is-after { border-color: var(--brand); background: var(--brand-weak); }
+  .loan-compare-k { font-size: 11px; font-weight: 700; line-height: 1.35; color: var(--text-3); }
+  .loan-compare-cell.is-after .loan-compare-k { color: var(--brand-strong); }
+  .loan-compare-k small { font-size: 10px; font-weight: 600; }
+  .loan-compare-v { font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .loan-compare-v small { margin-left: 1px; font-size: 11px; font-weight: 700; }
+  .loan-compare-sub { font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 380px) {
+    .tab { font-size: 12px; padding: 0 3px; gap: 2px; letter-spacing: -.03em; }
+    .tab-dday-tab { font-size: 11.5px; }
+    .plant-vol { display: none; }
+  }
+  @media (max-width: 349px) {
+    .field-grid { grid-template-columns: 1fr; }
+    .loan-compare { gap: 6px; }
+    .loan-compare-v { font-size: 15px; }
+    .total-value { font-size: 26px; }
+    .tab { font-size: 11px; gap: 2px; padding: 0 1px; letter-spacing: -.04em; }
+    .tab-dday-tab { font-size: 10.5px; }
+    .tab-dday { padding: 1px 4px; font-size: 9.5px; }
+    .cmp-tile { padding: 11px 10px 10px; }
+    .cmp-chip { font-size: 11px; padding: 3px 7px; }
+    .seg-btn-2l small { font-size: 9.5px; }
+    .preset-chip { font-size: 10.5px; }
+    .preset-chip small { font-size: 9px; }
+    .cost-group { padding: 12px 11px; }
+    .cost-name { font-size: 13px; }
+    .toggle-title { font-size: 13px; }
+    .exp-label { width: 78px; font-size: 11.5px; }
+    .exp-date { font-size: 12px; }
+    .exp-row { gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-icon" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="5.6" fill="#fff"/>
+        <g stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+          <path d="M14 2.6v3.1M14 22.3v3.1M2.6 14h3.1M22.3 14h3.1M5.9 5.9l2.2 2.2M19.9 19.9l2.2 2.2M22.1 5.9l-2.2 2.2M8.1 19.9l-2.2 2.2"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h1>솔라계산기</h1>
+      <p>태양광 월 순수익 · 현물 vs 장기 · <span class="nowrap">마감 D-Day</span></p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="솔라계산기 메뉴">
+    <button type="button" class="tab is-active" id="tab-calc" role="tab" aria-selected="true" aria-controls="panel-calc" data-tab="calc">월 수익</button>
+    <button type="button" class="tab" id="tab-compare" role="tab" aria-selected="false" aria-controls="panel-compare" data-tab="compare" tabindex="-1">현물 vs 장기</button>
+    <button type="button" class="tab" id="tab-log" role="tab" aria-selected="false" aria-controls="panel-log" data-tab="log" tabindex="-1">기록장</button>
+    <button type="button" class="tab tab-dday-tab" id="tab-dday" role="tab" aria-selected="false" aria-controls="panel-dday" data-tab="dday" tabindex="-1"><span>마감 D-Day</span><span class="tab-dday" id="tabDdayBadge">D-4</span></button>
+  </nav>
+
+  <main>
+    <!-- ===================== TAB 1: 월 수익 계산기 ===================== -->
+    <section id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+      <div class="card" id="inputCard">
+        <div class="card-head">
+          <h2>발전 조건 입력</h2>
+          <button type="button" class="text-btn" id="resetBtn">기본값으로</button>
+        </div>
+
+        <div class="field-block contract-block">
+          <span class="field-label" id="contractModeLabel">계약 방식</span>
+          <div class="seg seg-2" role="group" aria-labelledby="contractModeLabel" id="contractModeSeg">
+            <button type="button" class="seg-btn seg-btn-2l" data-contract-mode="spot" aria-pressed="true"><span>현물시장</span><small>SMP + REC</small></button>
+            <button type="button" class="seg-btn seg-btn-2l" data-contract-mode="fixed" aria-pressed="false"><span>장기계약</span><small>고정가격</small></button>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <label class="field" for="kw">
+            <span class="field-label">설비용량</span>
+            <span class="input-wrap">
+              <input id="kw" name="kw" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="100" aria-label="설비용량 (kW)">
+              <span class="unit">kW</span>
+            </span>
+          </label>
+          <label class="field" for="hours">
+            <span class="field-label">일평균 발전시간</span>
+            <span class="input-wrap">
+              <input id="hours" name="hours" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="3.6" aria-label="일평균 발전시간 (시간)">
+              <span class="unit">h/일</span>
+            </span>
+          </label>
+          <label class="field" for="smp" id="smpField">
+            <span class="field-label">SMP 단가</span>
+            <span class="input-wrap">
+              <input id="smp" name="smp" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="120" aria-label="SMP 단가 (원/kWh)">
+              <span class="unit">원/kWh</span>
+            </span>
+          </label>
+          <label class="field" for="rec" id="recField">
+            <span class="field-label">REC 단가</span>
+            <span class="input-wrap">
+              <input id="rec" name="rec" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="70,000" aria-label="REC 단가 (원/REC)">
+              <span class="unit">원/REC</span>
+            </span>
+          </label>
+        </div>
+
+        <div id="fixedInputBlock" hidden>
+          <div class="field-block">
+            <span class="field-label" id="fixedInputModeLabel">장기계약 입찰 단가 입력</span>
+            <div class="seg seg-2" role="group" aria-labelledby="fixedInputModeLabel" id="fixedInputModeSeg">
+              <button type="button" class="seg-btn seg-btn-2l" data-fixed-mode="bid" aria-pressed="true"><span>낙찰가</span><small>SMP+1REC · 원/MWh</small></button>
+              <button type="button" class="seg-btn seg-btn-2l" data-fixed-mode="unit" aria-pressed="false"><span>합산 고정단가</span><small>원/kWh</small></button>
+            </div>
+          </div>
+          <div class="field-block" id="fixedBidBlock">
+            <label class="field" for="fixedBidPrice">
+              <span class="field-label">낙찰가 (SMP + 1REC, 원/MWh)</span>
+              <span class="input-wrap">
+                <input id="fixedBidPrice" name="fixedBidPrice" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="146,915" aria-label="장기계약 입찰 낙찰가 (SMP+1REC, 원/MWh)">
+                <span class="unit">원/MWh</span>
+              </span>
+            </label>
+          </div>
+          <div class="field-block" id="fixedUnitBlock" hidden>
+            <label class="field" for="fixedUnitPrice">
+              <span class="field-label">합산 고정단가 (SMP + REC 합산, 원/kWh)</span>
+              <span class="input-wrap">
+                <input id="fixedUnitPrice" name="fixedUnitPrice" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="165" aria-label="장기계약 합산 고정단가 (원/kWh)">
+                <span class="unit">원/kWh</span>
+              </span>
+            </label>
+          </div>
+          <p class="assume-line" id="fixedCalcNote"></p>
+        </div>
+
+        <div class="preset-block">
+          <div class="preset-head">
+            <span class="field-label" id="presetLabel">일평균 발전시간 원클릭 프리셋</span>
+            <span class="preset-note">참고용 평균 예시값</span>
+          </div>
+          <div class="preset-row">
+            <div class="preset-row-label" id="regionLabel">지역</div>
+            <div class="preset-chips" role="group" aria-labelledby="regionLabel" id="regionChips">
+              <button type="button" class="preset-chip" data-region="0" aria-pressed="false">수도권<small>3.4h</small></button>
+              <button type="button" class="preset-chip" data-region="1" aria-pressed="true">충청<small>3.6h</small></button>
+              <button type="button" class="preset-chip" data-region="2" aria-pressed="false">호남<small>3.8h</small></button>
+              <button type="button" class="preset-chip" data-region="3" aria-pressed="false">영남<small>3.7h</small></button>
+              <button type="button" class="preset-chip" data-region="4" aria-pressed="false">제주<small>3.5h</small></button>
+            </div>
+          </div>
+          <div class="preset-row">
+            <div class="preset-row-label" id="seasonLabel">계절 보정</div>
+            <div class="preset-chips" role="group" aria-labelledby="seasonLabel" id="seasonChips">
+              <button type="button" class="preset-chip" data-season="0" aria-pressed="true">연평균<small>×1.0</small></button>
+              <button type="button" class="preset-chip" data-season="1" aria-pressed="false">봄<small>×1.12</small></button>
+              <button type="button" class="preset-chip" data-season="2" aria-pressed="false">여름<small>×1.04</small></button>
+              <button type="button" class="preset-chip" data-season="3" aria-pressed="false">가을<small>×1.05</small></button>
+              <button type="button" class="preset-chip" data-season="4" aria-pressed="false">겨울<small>×0.80</small></button>
+            </div>
+          </div>
+          <p class="preset-foot">지역·계절을 택하면 일평균 발전시간이 바로 바뀌고 예상 수익·순수익도 다시 계산됩니다. (참고용 평균 예시값)</p>
+        </div>
+
+        <div class="field-block" id="weightBlock">
+          <span class="field-label" id="weightLabel">REC 가중치</span>
+          <div class="seg" role="group" aria-labelledby="weightLabel" id="weightSeg">
+            <button type="button" class="seg-btn" data-weight="0.7" aria-pressed="false">0.7</button>
+            <button type="button" class="seg-btn" data-weight="1" aria-pressed="false">1.0</button>
+            <button type="button" class="seg-btn" data-weight="1.2" aria-pressed="true">1.2</button>
+            <button type="button" class="seg-btn" data-weight="1.5" aria-pressed="false">1.5</button>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-label" id="daysLabel">월 일수</span>
+          <div class="seg" role="group" aria-labelledby="daysLabel" id="daysSeg">
+            <button type="button" class="seg-btn" data-days="28" aria-pressed="false">28일</button>
+            <button type="button" class="seg-btn" data-days="29" aria-pressed="false">29일</button>
+            <button type="button" class="seg-btn" data-days="30" aria-pressed="true">30일</button>
+            <button type="button" class="seg-btn" data-days="31" aria-pressed="false">31일</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" aria-live="polite" id="outputCard">
+        <div class="card-head">
+          <h2 id="outTitle">월 예상 수익</h2>
+          <span class="basis-pill" id="basisPill">100kW · 3.6h · 30일</span>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt>월 예상 발전량</dt><dd><span id="outKwh">10,800</span> kWh</dd></div>
+          <div class="row" id="rowOutSmp"><dt>예상 SMP 매출</dt><dd><span id="outSmp">1,296,000</span> 원</dd></div>
+          <div class="row" id="rowOutRec"><dt>예상 REC 매출</dt><dd><span id="outRec">907,200</span> 원</dd></div>
+          <div class="row" id="rowOutFixedUnit" hidden><dt>적용 고정단가</dt><dd><span id="outFixedUnit">159.028</span> 원/kWh</dd></div>
+        </dl>
+        <p class="row-note" id="outRecSub">REC 12.96 · 1,000kWh × 가중치 1.2 × 70,000원</p>
+        <p class="row-note" id="outFixedSub" hidden></p>
+
+        <div class="divider" role="presentation"></div>
+
+        <dl class="rows">
+          <div class="row"><dt>공급가액 합계</dt><dd><span id="outSupply">2,203,200</span> 원</dd></div>
+          <div class="row"><dt>부가세 (10%)</dt><dd><span id="outVat">220,320</span> 원</dd></div>
+        </dl>
+
+        <div class="total-box">
+          <span class="total-label">세금계산서 발행 총액 <small>(VAT 포함)</small></span>
+          <span class="total-value"><span id="outTotal">2,423,520</span><small>원</small></span>
+        </div>
+
+        <p class="fineprint">예시 단가 기준 추정치이며 실제 정산액은 한전·전력거래소 고지서 기준입니다.</p>
+      </div>
+
+      <!-- ===================== 월 순수익 (실수령) ===================== -->
+      <div class="card" id="netCard" aria-live="polite">
+        <div class="card-head">
+          <h2>월 순수익 (실수령)</h2>
+          <span class="basis-pill" id="netModePill">현물 · VAT 별도</span>
+        </div>
+
+        <div class="cost-group">
+          <div class="cost-group-head">
+            <span class="field-label">필수 고정비</span>
+            <span class="lock-pill">항상 포함</span>
+          </div>
+          <div class="cost-item">
+            <span class="cost-name">안전관리비 <span class="lock-badge">필수</span></span>
+            <span class="cost-amount">60,000원</span>
+          </div>
+          <div class="cost-item">
+            <span class="cost-name">모니터링 비용 <span class="lock-badge">필수</span></span>
+            <span class="cost-amount">20,000원</span>
+          </div>
+          <div class="cost-subtotal"><span>필수 합계</span><span>80,000원/월</span></div>
+        </div>
+
+        <div class="cost-group">
+          <div class="cost-group-head">
+            <span class="field-label">선택 비용</span>
+            <span class="opt-pill">필요할 때만</span>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">세금계산서·REC 대행비용 <span class="opt-badge">선택</span></span>
+              <span class="toggle-sub">20,000원/월</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="agencyToggle" role="switch" aria-label="세금계산서·REC 대행비용 20,000원 선택">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+          <!-- KAKAO-LINK-1: 오토솔라 카톡 무료 안내 (앱인토스 검수 지적 시 이 블록 삭제) -->
+          <div class="kakao-helper" id="agencyHelper">
+            <p class="kakao-helper-q">한전 메일 정산·세금계산서·REC 매월 직접 챙기기 번거로우신가요?</p>
+            <a class="kakao-btn" href="https://pf.kakao.com/_axivDX/chat" target="_blank" rel="noopener">오토솔라 카톡 무료 안내</a>
+          </div>
+          <div class="field-grid net-fields">
+            <label class="field" for="otherCost">
+              <span class="field-label">기타 보험·유지비</span>
+              <span class="input-wrap">
+                <input id="otherCost" name="otherCost" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="0" aria-label="기타 보험·유지비 (원/월)">
+                <span class="unit">원/월</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="cost-group">
+          <div class="cost-group-head">
+            <span class="field-label">대출 원리금 <small>· 선택 입력</small></span>
+            <span class="basis-pill" id="loanPmtPill">대출 없음</span>
+          </div>
+          <div class="field-grid">
+            <label class="field" for="loanPrincipal">
+              <span class="field-label">대출 원금</span>
+              <span class="input-wrap">
+                <input id="loanPrincipal" name="loanPrincipal" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="0" aria-label="대출 원금 (만 원)">
+                <span class="unit">만원</span>
+              </span>
+            </label>
+            <label class="field" for="loanRate">
+              <span class="field-label">연 금리</span>
+              <span class="input-wrap">
+                <input id="loanRate" name="loanRate" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="4.5" aria-label="대출 연 금리 (%)">
+                <span class="unit">%</span>
+              </span>
+            </label>
+            <label class="field" for="loanYears">
+              <span class="field-label">상환 기간</span>
+              <span class="input-wrap">
+                <input id="loanYears" name="loanYears" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="15" aria-label="대출 상환 기간 (년)">
+                <span class="unit">년</span>
+              </span>
+            </label>
+            <label class="field" for="loanGraceYears">
+              <span class="field-label">거치 기간</span>
+              <span class="input-wrap">
+                <input id="loanGraceYears" name="loanGraceYears" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="0" aria-label="대출 거치 기간 (년, 0~10년)">
+                <span class="unit">년</span>
+              </span>
+            </label>
+          </div>
+          <div class="field-block loan-method">
+            <span class="field-label" id="loanMethodLabel">상환 방식</span>
+            <div class="seg seg-2" role="group" aria-labelledby="loanMethodLabel" id="loanMethodSeg">
+              <button type="button" class="seg-btn seg-btn-2l" data-loan-method="annuity" aria-pressed="true"><span>원리금균등</span><small>매월 같은 금액</small></button>
+              <button type="button" class="seg-btn seg-btn-2l" data-loan-method="equalp" aria-pressed="false"><span>원금균등</span><small>원금 균등 · 이자 체감</small></button>
+            </div>
+          </div>
+          <div class="loan-compare" id="loanCompare" hidden>
+            <div class="loan-compare-cell">
+              <span class="loan-compare-k">거치 중 <small id="loanGraceTerm"></small></span>
+              <span class="loan-compare-v"><span id="loanGraceNet">0</span><small>원</small></span>
+              <span class="loan-compare-sub" id="loanGraceSub"></span>
+            </div>
+            <div class="loan-compare-cell is-after">
+              <span class="loan-compare-k">상환 시작 후 <small id="loanAfterTerm"></small></span>
+              <span class="loan-compare-v"><span id="loanAfterNet">0</span><small>원</small></span>
+              <span class="loan-compare-sub" id="loanAfterSub"></span>
+            </div>
+          </div>
+          <p class="assume-line" id="loanNote">대출이 있으면 원금(만 원)·연 금리·상환 기간을 입력하세요. 원리금균등 방식으로 월 원리금을 자동 계산합니다.</p>
+        </div>
+
+        <div class="net-receipt">
+          <dl class="rows">
+            <div class="row"><dt>매출 (공급가액)</dt><dd><span id="netRevVal">2,203,200</span>원</dd></div>
+            <div class="row"><dt>필수 고정비</dt><dd><span id="netFixedVal">-80,000</span>원</dd></div>
+            <div class="row"><dt>선택 대행비용</dt><dd><span id="netAgencyVal">0</span>원</dd></div>
+            <div class="row"><dt>기타 보험·유지비</dt><dd><span id="netOtherVal">0</span>원</dd></div>
+            <div class="row"><dt id="netLoanLabel">대출 원리금</dt><dd><span id="netLoanVal">0</span>원</dd></div>
+            <div class="divider" role="presentation"></div>
+            <div class="row is-strong"><dt>월 순수익</dt><dd><span id="netMonthRow">2,123,200</span>원</dd></div>
+            <div class="row is-strong"><dt>연 환산 순수익</dt><dd><span id="netYearRow">25,478,400</span>원</dd></div>
+          </dl>
+        </div>
+
+        <div class="total-box">
+          <span class="total-label">월 예상 순수익 <small id="netTotalBasis">(실수령, VAT 별도 기준)</small></span>
+          <span class="total-value"><span id="netMonthly">2,123,200</span><small>원</small></span>
+          <span class="net-annual">연 환산 순수익 <b id="netAnnual">25,478,400</b>원</span>
+        </div>
+        <p class="fineprint">필수 고정비(안전관리비 60,000원 + 모니터링 20,000원 = 80,000원/월)가 항상 반영되며, 선택 대행비용·기타 유지비·대출 원리금은 입력·토글에 따라 차감됩니다. 부가세·소득세 등 세금은 별도입니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>내 발전소</h2>
+          <span class="count-pill" id="plantsCount">0 / 20</span>
+        </div>
+        <form class="save-form" id="saveForm" autocomplete="off">
+          <input type="text" id="plantName" maxlength="20" placeholder="발전소 이름 (예: 솔라1호)" aria-label="발전소 이름">
+          <button type="submit" class="btn-primary">저장</button>
+        </form>
+        <p class="form-msg" id="saveMsg" role="status" aria-live="polite"></p>
+        <ul class="plant-list" id="plantList"></ul>
+        <p class="empty" id="plantsEmpty">계산한 조건을 이름 붙여 저장해 두면 다음에 눌러서 바로 불러올 수 있어요. 최대 20개까지 저장됩니다.</p>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: 현물 vs 장기계약 ===================== -->
+    <section id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>비교 조건</h2>
+          <button type="button" class="text-btn" id="compareResetBtn">기본값으로</button>
+        </div>
+
+        <div class="link-box">
+          <div class="link-row">
+            <span class="link-label">현물 합산 단가 <small>Tab 1 자동 연동</small></span>
+            <span class="link-value"><span id="cmpSpotPrice">204.0</span>원/kWh</span>
+          </div>
+          <p class="link-sub" id="cmpSpotSub">SMP 120원 + REC 70,000원 × 가중치 1.2 = 84.0원/kWh · 100kW · 3.6h · 30일</p>
+        </div>
+
+        <div class="field-block">
+          <div class="range-head">
+            <label class="field-label" for="spotTrend">현물 예상 변동률 <small>· 합산 단가 연 %</small></label>
+            <output class="range-val" id="spotTrendVal" for="spotTrend">-2.0%</output>
+          </div>
+          <input type="range" class="range" id="spotTrend" min="-10" max="5" step="0.5" value="-2" aria-label="현물 예상 변동률 (연 %)">
+          <div class="range-scale" aria-hidden="true"><span>-10% 하락</span><span>+5% 상승</span></div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-label" id="recScenarioLabel">REC 추가 하락 시나리오 <small>· REC 단가에만 적용 (참고용)</small></span>
+          <div class="seg seg-3" role="group" aria-labelledby="recScenarioLabel" id="recScenarioSeg">
+            <button type="button" class="seg-btn" data-rec-scenario="0" aria-pressed="false">안정 0%</button>
+            <button type="button" class="seg-btn" data-rec-scenario="-3" aria-pressed="true">보통 -3%</button>
+            <button type="button" class="seg-btn" data-rec-scenario="-7" aria-pressed="false">보수 -7%</button>
+          </div>
+        </div>
+
+        <div class="divider" role="presentation"></div>
+        <h3 class="sub-head">장기계약 입찰 시장</h3>
+
+        <div class="field-block">
+          <span class="field-label" id="ltModeLabel">계약 방식</span>
+          <div class="seg seg-2" role="group" aria-labelledby="ltModeLabel" id="ltModeSeg">
+            <button type="button" class="seg-btn seg-btn-2l" data-lt-mode="fixed" aria-pressed="true"><span>합산 고정단가</span><small>원/kWh 직접 입력</small></button>
+            <button type="button" class="seg-btn seg-btn-2l" data-lt-mode="bid" aria-pressed="false"><span>입찰 낙찰가</span><small>SMP+1REC · 원/MWh</small></button>
+          </div>
+        </div>
+
+        <div class="field-block" id="fixedPriceBlock">
+          <label class="field" for="fixedPrice">
+            <span class="field-label">합산 고정단가 (SMP + REC 합산, 원/kWh)</span>
+            <span class="input-wrap">
+              <input id="fixedPrice" name="fixedPrice" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="146.9" aria-label="합산 고정단가 (원/kWh)">
+              <span class="unit">원/kWh</span>
+            </span>
+          </label>
+        </div>
+        <div class="field-block" id="bidPriceBlock" hidden>
+          <label class="field" for="bidPrice">
+            <span class="field-label">입찰 낙찰가 (SMP + 1REC, 원/MWh)</span>
+            <span class="input-wrap">
+              <input id="bidPrice" name="bidPrice" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="146,915" aria-label="입찰 낙찰가 (원/MWh)">
+              <span class="unit">원/MWh</span>
+            </span>
+          </label>
+        </div>
+        <p class="assume-line" id="ltCalcNote">고정단가 <b>146.9원/kWh</b> · 현재 현물 합산 단가(204.0원) 대비 -57.1원 (-28.0%)</p>
+
+        <div class="field-block">
+          <span class="field-label" id="ltYearsLabel">계약 기간 <small>· 기존 설비는 20년 - 운영기간</small></span>
+          <div class="seg seg-2" role="group" aria-labelledby="ltYearsLabel" id="ltYearsSeg">
+            <button type="button" class="seg-btn" data-lt-years="15" aria-pressed="false">15년</button>
+            <button type="button" class="seg-btn" data-lt-years="20" aria-pressed="true">20년</button>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label class="field" for="degradation">
+            <span class="field-label">태양광 패널 출력 저하율 (연 %)</span>
+            <span class="input-wrap">
+              <input id="degradation" name="degradation" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="0.5" aria-label="태양광 패널 출력 저하율 (연 %)">
+              <span class="unit">%/년</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>첫해 월 예상 매출</h2>
+          <span class="basis-pill" id="cmpBasisPill">100kW · 3.6h · 30일</span>
+        </div>
+        <div class="cmp-pair">
+          <div class="cmp-tile cmp-tile-spot">
+            <span class="cmp-tag">현물시장</span>
+            <span class="cmp-big"><span id="cmpSpotMonthly">2,203,200</span><small>원</small></span>
+            <span class="cmp-sub" id="cmpSpotUnit">합산 204.0원/kWh</span>
+            <span class="cmp-bar" aria-hidden="true"><i id="cmpSpotBar"></i></span>
+          </div>
+          <div class="cmp-tile cmp-tile-lt">
+            <span class="cmp-tag">장기계약 <small id="cmpLtTagYears">20년</small></span>
+            <span class="cmp-big"><span id="cmpLtMonthly">1,586,520</span><small>원</small></span>
+            <span class="cmp-sub" id="cmpLtUnit">고정 146.9원/kWh</span>
+            <span class="cmp-bar" aria-hidden="true"><i id="cmpLtBar"></i></span>
+          </div>
+        </div>
+        <p class="cmp-verdict is-spot" id="cmpMonthlyDiff" aria-live="polite">첫해 월 매출은 현물시장이 616,680원 유리해요 (+38.9%)</p>
+        <p class="fineprint">첫해(1년차) 발전량 기준 · 부가세(VAT) 별도 · 공급가액 기준</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>누적 매출 비교</h2>
+          <span class="basis-pill">VAT 별도</span>
+        </div>
+
+        <div class="cmp-period">
+          <div class="cmp-period-head">
+            <span class="cmp-period-name">1년 누적</span>
+            <span class="cmp-chip is-spot" id="cmpDiff1">현물시장 +740만원 유리</span>
+          </div>
+          <div class="cmp-vals">
+            <div class="cmp-val cmp-val-spot is-win" id="cmpValSpot1">
+              <span class="cmp-val-l">현물시장</span>
+              <span class="cmp-val-n" id="cmpSpotCum1">2,644만원</span>
+            </div>
+            <div class="cmp-val cmp-val-lt" id="cmpValLt1">
+              <span class="cmp-val-l">장기계약</span>
+              <span class="cmp-val-n" id="cmpLtCum1">1,904만원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmp-period">
+          <div class="cmp-period-head">
+            <span class="cmp-period-name">10년 누적</span>
+            <span class="cmp-chip is-spot" id="cmpDiff10">현물시장 +3,887만원 유리</span>
+          </div>
+          <div class="cmp-vals">
+            <div class="cmp-val cmp-val-spot is-win" id="cmpValSpot10">
+              <span class="cmp-val-l">현물시장</span>
+              <span class="cmp-val-n" id="cmpSpotCum10">2억 2,503만원</span>
+            </div>
+            <div class="cmp-val cmp-val-lt" id="cmpValLt10">
+              <span class="cmp-val-l">장기계약</span>
+              <span class="cmp-val-n" id="cmpLtCum10">1억 8,616만원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmp-period is-strong">
+          <div class="cmp-period-head">
+            <span class="cmp-period-name">20년 누적</span>
+            <span class="cmp-chip is-spot" id="cmpDiff20">현물시장 +1,918만원 유리</span>
+          </div>
+          <div class="cmp-vals">
+            <div class="cmp-val cmp-val-spot is-win" id="cmpValSpot20">
+              <span class="cmp-val-l">현물시장</span>
+              <span class="cmp-val-n" id="cmpSpotCum20">3억 8,239만원</span>
+            </div>
+            <div class="cmp-val cmp-val-lt" id="cmpValLt20">
+              <span class="cmp-val-l">장기계약</span>
+              <span class="cmp-val-n" id="cmpLtCum20">3억 6,321만원</span>
+            </div>
+          </div>
+        </div>
+        <p class="fineprint">1년·10년·20년 각 시점까지의 누적 공급가액(부가세 별도) · 출력 저하율 반영</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>손익분기 현물 단가</h2>
+          <span class="basis-pill">첫해 합산 단가 기준</span>
+        </div>
+        <div class="total-box breakeven-box">
+          <span class="total-label">손익분기 현물 단가 <small>(이 값 아래면 장기계약 유리)</small></span>
+          <span class="total-value"><span id="cmpBreakeven">193.8</span><small>원/kWh</small></span>
+        </div>
+        <p class="breakeven-sentence" id="cmpBreakevenSentence" aria-live="polite">현물 합산 단가가 <b>193.8원/kWh</b> 아래로 떨어지면 장기계약이 유리해요.</p>
+        <p class="breakeven-margin" id="cmpBreakevenMargin">현재 현물 합산 단가 204.0원/kWh → 10.2원 여유 (5.0% 높음)</p>
+        <p class="fineprint">현물 변동률·REC 시나리오·출력저하율·계약기간은 그대로 두고, 첫해 현물 합산 단가만 바꿨을 때 20년 누적 매출이 장기계약과 같아지는 단가예요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>연도별 누적 매출 추이</h2>
+          <span class="basis-pill">1~20년 · VAT 별도</span>
+        </div>
+        <div class="chart-legend" aria-hidden="true">
+          <span class="lg lg-spot"><i></i>현물시장</span>
+          <span class="lg lg-lt"><i></i>장기계약 <span id="cmpChartYears">20년</span></span>
+        </div>
+        <div class="chart-wrap" id="cmpChart"></div>
+        <p class="chart-caption" id="cmpChartCaption">20년 내내 두 선이 교차하지 않아요. 현재 가정에서는 현물시장 누적 매출이 1,918만원 더 커요.</p>
+        <p class="fineprint" id="cmpChartNote">누적 공급가액(부가세 별도) 기준</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>참고 · 유의사항</h2>
+        </div>
+        <ul class="note-list">
+          <li>기본값 146.9원/kWh(146,915원/MWh)는 2026년 제2차 태양광 고정가격계약 경쟁입찰 공고(재생에너지센터 공고 제2026-40호)의 상한가(육지 · 2021~2026년 준공 · SMP+1REC)를 그대로 쓴 예시값입니다. 실제 계약단가는 낙찰가·REC 가중치·탄소 우대가격(1등급 +16원/kWh, 2등급 +7원/kWh)에 따라 달라지며, 2027년 계약시장 가격은 미확정입니다.</li>
+          <li>입찰 낙찰가 환산식(2026년 2차 공고 기준): 고정가격 = 기준 전력거래가격 86,350원/MWh + (낙찰가 - 86,350) × REC 가중치(Tab 1). 계약기간은 신규 20년, 기존 설비는 20년 - 운영기간입니다.</li>
+          <li>제도 메모(2026-12 기준): 2027년 1월 1일 개정법 시행으로 RPS가 단계적으로 일몰하고 신규 설비는 계약시장(한전 20년 장기고정가격)으로 전환됩니다. REC 현물시장은 2029년 12월 31일까지 한시 운영 예정이고, 기존 현물 설비는 2027~2029년 전환입찰(연 1회)을 거칩니다. 일정·조건은 변경될 수 있습니다.</li>
+        </ul>
+        <p class="disclaimer">비교 결과는 입력한 가정치(단가·변동률·출력저하율) 기반 시뮬레이션이며, 실제 입찰 조건·단가·제도 개편 시점은 한국에너지공단·전력거래소 공식 공고 기준입니다.</p>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: 기록장 (월별 실제 발전량·매출) ===================== -->
+    <section id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>월별 실적 기록</h2>
+          <span class="basis-pill" id="logBasisPill">100kW · 3.6h · 30일</span>
+        </div>
+        <form id="logForm" autocomplete="off">
+          <div class="field-grid">
+            <label class="field" for="logMonth">
+              <span class="field-label">대상 월</span>
+              <span class="input-wrap">
+                <input id="logMonth" name="logMonth" type="month" class="input-plain" aria-label="대상 월 (YYYY-MM)">
+              </span>
+            </label>
+            <label class="field" for="logPlant">
+              <span class="field-label">발전소명 <small>선택</small></span>
+              <span class="input-wrap">
+                <input id="logPlant" name="logPlant" type="text" class="input-plain" maxlength="20" list="logPlantOptions" placeholder="솔라1호" aria-label="발전소명 (선택)">
+              </span>
+            </label>
+            <label class="field" for="logKwh">
+              <span class="field-label">실제 발전량</span>
+              <span class="input-wrap">
+                <input id="logKwh" name="logKwh" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="실제 발전량 (kWh)">
+                <span class="unit">kWh</span>
+              </span>
+            </label>
+            <label class="field" for="logRev">
+              <span class="field-label">실제 정산 매출</span>
+              <span class="input-wrap">
+                <input id="logRev" name="logRev" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="실제 정산 매출 (원, VAT 별도)">
+                <span class="unit">원</span>
+              </span>
+            </label>
+          </div>
+          <datalist id="logPlantOptions"></datalist>
+          <div class="log-compare" id="logCompare" aria-live="polite"></div>
+          <button type="submit" class="btn-primary btn-block" id="logSaveBtn">기록 저장</button>
+          <p class="form-msg" id="logMsg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="fineprint">실제 정산 매출은 부가세(VAT) 별도 공급가액으로 입력하세요. 저장한 기록은 이 기기에만 보관되며 현재 '월 수익' 탭의 예상치와 자동으로 비교됩니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>저장된 기록</h2>
+          <span class="count-pill" id="logCount">0건</span>
+        </div>
+        <ul class="log-list" id="logList"></ul>
+        <p class="empty" id="logEmpty">아직 저장된 기록이 없어요. 위에서 실제 발전량·정산 매출을 입력해 첫 기록을 남겨 보세요. 최근 12개월 기록이 막대 그래프로 비교됩니다.</p>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: 세금계산서 마감 D-Day ===================== -->
+    <section id="panel-dday" role="tabpanel" aria-labelledby="tab-dday" hidden>
+      <div class="card">
+        <p class="today-line" id="todayText">오늘 · 한국 표준시(KST) 기준</p>
+        <div class="next-top">
+          <span class="dday-big" id="nextDday">D-4</span>
+          <div class="next-info">
+            <p class="next-title" id="nextTitle">다음 마감 일정</p>
+            <p class="next-date" id="nextDate"></p>
+          </div>
+        </div>
+        <p class="countdown" id="nextCountdown">남은 시간 계산 중…</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>월간 마감 체크리스트</h2>
+          <div class="month-nav">
+            <button type="button" class="month-arrow" id="prevMonth" aria-label="이전 달">‹</button>
+            <button type="button" class="month-label" id="monthLabel" aria-label="이번 달로 이동">2026년 12월</button>
+            <button type="button" class="month-arrow" id="nextMonth" aria-label="다음 달">›</button>
+          </div>
+        </div>
+        <div class="progress-row">
+          <div class="progress" role="presentation"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="progress-text" id="progressText">0 / 5 완료</span>
+        </div>
+        <ul class="checklist" id="checkList"></ul>
+        <p class="fineprint">체크한 내용은 이 기기에만 저장되며, 달이 바뀌면 새 체크리스트로 시작합니다. 날짜는 한국 표준시(Asia/Seoul) 기준으로 자동 계산됩니다.</p>
+      </div>
+
+      <div class="card" id="expiryCard">
+        <div class="card-head">
+          <h2>인증서 · 안전검사 만료 D-Day</h2>
+          <span class="basis-pill">KST 기준</span>
+        </div>
+        <form id="expiryForm" class="expiry-form" autocomplete="off">
+          <div class="field-grid">
+            <label class="field field-wide" for="expPlant">
+              <span class="field-label">발전소명</span>
+              <span class="input-wrap">
+                <input id="expPlant" name="expPlant" type="text" class="input-plain" maxlength="20" list="expPlantOptions" placeholder="솔라1호" aria-label="발전소명">
+              </span>
+            </label>
+            <label class="field" for="certDate">
+              <span class="field-label">공동인증서 만료일</span>
+              <span class="input-wrap">
+                <input id="certDate" name="certDate" type="date" class="input-plain" aria-label="공동인증서 만료일">
+              </span>
+            </label>
+            <label class="field" for="inspectDate">
+              <span class="field-label">전기안전 정기검사일</span>
+              <span class="input-wrap">
+                <input id="inspectDate" name="inspectDate" type="date" class="input-plain" aria-label="전기안전 정기검사일">
+              </span>
+            </label>
+          </div>
+          <datalist id="expPlantOptions"></datalist>
+          <button type="submit" class="btn-primary btn-block" id="expSaveBtn">만료일 저장</button>
+          <p class="form-msg" id="expMsg" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="expiry-list" id="expiryList"></ul>
+        <p class="empty" id="expiryEmpty">발전소별 공동인증서 만료일과 전기안전 정기검사일을 저장하면 D-Day를 자동으로 계산해 드려요. 같은 발전소 이름으로 다시 저장하면 만료일이 업데이트됩니다.</p>
+        <!-- KAKAO-LINK-2: 오토솔라 카톡 1:1 안내 (앱인토스 검수 지적 시 이 블록 삭제) -->
+        <div class="kakao-helper" id="expiryHelper">
+          <p class="kakao-helper-q">여러 발전소 만료일·세금계산서 자동 관리가 필요하신가요?</p>
+          <a class="kakao-btn" href="https://pf.kakao.com/_axivDX/chat" target="_blank" rel="noopener">오토솔라 카톡 1:1 안내</a>
+        </div>
+        <p class="fineprint">만료 30일 전부터 주의(노란색), 14일 전부터 또는 만료된 경우 긴급(빨간색)으로 표시됩니다. 날짜는 한국 표준시(KST, UTC+9) 기준으로 계산됩니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>오토솔라 · 태양광 운영 도구</p>
+    <!-- KAKAO-LINK-3: 카카오톡 1:1 문의 (앱인토스 검수 지적 시 이 줄 삭제) -->
+    <a href="https://pf.kakao.com/_axivDX/chat" target="_blank" rel="noopener noreferrer">카카오톡 1:1 문의</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="text-align:center;padding:16px;">이 계산기는 JavaScript가 필요합니다.</p>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var KST_OFFSET = 9 * 60 * 60 * 1000; /* 한국 표준시는 서머타임이 없어 항상 UTC+9 */
+  var LT_BASE_PRICE = 86350; /* 2026년 제2차 고정가격계약 공고의 기준 전력거래가격 (원/MWh) */
+  var DEFAULT_INPUTS = {
+    kw: 100, hours: 3.6, smp: 120, rec: 70000, weight: 1.2, days: 30,
+    contractMode: 'spot',    /* 'spot' = 현물시장(SMP+REC), 'fixed' = 장기계약(고정가격) */
+    fixedInputMode: 'bid',   /* 'bid' = 낙찰가(SMP+1REC, 원/MWh), 'unit' = 합산 고정단가(원/kWh) */
+    fixedBidPrice: 146915,   /* 원/MWh — 2026년 2차 공고 상한가(육지·2021~2026년 준공·SMP+1REC) 예시값 */
+    fixedUnitPrice: 165      /* 원/kWh — 합산 고정단가 직접 입력 기본값 */
+  };
+  var CONTRACT_MODES = ['spot', 'fixed'];
+  var FIXED_INPUT_MODES = ['bid', 'unit'];
+  var WEIGHTS = [0.7, 1, 1.2, 1.5];
+  var DAYS = [28, 29, 30, 31];
+  var MAX_PLANTS = 20;
+  var STORE = {
+    inputs: 'solarcalc:inputs:v1',
+    plants: 'solarcalc:plants:v1',
+    checks: 'solarcalc:checks:v1',
+    compare: 'solarcalc:compare:v1',
+    netcost: 'solarcalc:netcost:v1',
+    logs: 'solarcalc:logs:v1',
+    expiry: 'solarcalc:expiry:v1'
+  };
+  /* 일평균 발전시간 프리셋 (참고용 평균 예시값) */
+  var REGIONS = [
+    { key: 'metro', name: '수도권', hours: 3.4 },
+    { key: 'chung', name: '충청', hours: 3.6 },
+    { key: 'honam', name: '호남', hours: 3.8 },
+    { key: 'yeong', name: '영남', hours: 3.7 },
+    { key: 'jeju', name: '제주', hours: 3.5 }
+  ];
+  var SEASONS = [
+    { key: 'avg', name: '연평균', mult: 1.0 },
+    { key: 'spring', name: '봄', mult: 1.12 },
+    { key: 'summer', name: '여름', mult: 1.04 },
+    { key: 'autumn', name: '가을', mult: 1.05 },
+    { key: 'winter', name: '겨울', mult: 0.8 }
+  ];
+  /* 월 순수익 고정·선택 비용 */
+  var FIXED_SAFETY = 60000;   /* 안전관리비 (필수) */
+  var FIXED_MONITOR = 20000;  /* 모니터링 비용 (필수) */
+  var FIXED_TOTAL = FIXED_SAFETY + FIXED_MONITOR; /* 80,000원/월 */
+  var AGENCY_COST = 20000;    /* 세금계산서·REC 대행비용 (선택 토글) */
+  var NET_DEFAULT = { agency: false, otherCost: 0, loanPrincipal: 0, loanRate: 4.5, loanYears: 15, loanGraceYears: 0, loanMethod: 'annuity' };
+  var LOAN_METHODS = ['annuity', 'equalp']; /* 원리금균등 / 원금균등 */
+  var MAX_LOGS_SHOWN = 12;
+  /* 매월 반복되는 세금계산서 마감 일정 (KST, 매월 같은 날짜) */
+  var SCHEDULE = [
+    { key: 'd10', day: 10, title: '전자세금계산서 국세청 전송·부가세 일정 점검', note: '매월 10일(익월) · 전월 발행분 점검' },
+    { key: 'd15', day: 15, title: '한전 메일(청구서) 1차 도착 확인', note: '매월 15일' },
+    { key: 'd17', day: 17, title: '정발행 검산·발행 준비', note: '매월 17일' },
+    { key: 'd20', day: 20, title: '한전 전자세금계산서 발행 점검', note: '매월 20일' },
+    { key: 'd25', day: 25, title: 'REC 발급 신청·발급량 확인', note: '매월 25일 · 전력거래소/에너지공단 RPS 설비별 발급 내역·가중치 확인' }
+  ];
+  var WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
+
+  /* ---------- 저장소 (접근 불가 환경에서는 메모리로 대체) ---------- */
+  var memoryStore = {};
+  function loadJSON(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (raw == null) return fallback;
+      var parsed = JSON.parse(raw);
+      return parsed == null ? fallback : parsed;
+    } catch (err) {
+      return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+    }
+  }
+  function saveJSON(key, value) {
+    memoryStore[key] = value;
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (err) { /* 저장 불가 시 메모리만 유지 */ }
+  }
+
+  /* ---------- 숫자 도우미 ---------- */
+  var nf0 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 0 });
+  var nf1 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 });
+  var nf2 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+  var nf3 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 3 });
+  var nfP = new Intl.NumberFormat('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  function fmtWon(n) { return nf0.format(Math.round(Number(n) || 0)); }
+  function fmtUnit(n) { return nf3.format(Math.round((Number(n) || 0) * 1000) / 1000); }
+  function fmt1(n) { return nf1.format(Math.round((Number(n) || 0) * 10) / 10); }
+  function fmt2(n) { return nf2.format(Math.round((Number(n) || 0) * 100) / 100); }
+  function fmtP(n) { return nfP.format(Math.round((Number(n) || 0) * 10) / 10); }
+  function fmtWeight(w) { return w === 1 ? '1.0' : String(w); }
+  function round2(x) { return Math.round((Number(x) || 0) * 100) / 100; }
+  function fmtHours(h) { return nf2.format(round2(h)); }
+  function fmtWonSigned(n) {
+    var v = Math.round(Number(n) || 0);
+    return (v < 0 ? '-' : '') + nf0.format(Math.abs(v));
+  }
+  function signedNum(n, decimals) {
+    var v = Number(n) || 0;
+    var r = decimals ? Math.round(v * 10) / 10 : Math.round(v);
+    if (Object.is(r, -0)) r = 0;
+    var abs = decimals ? nf1.format(Math.abs(r)) : nf0.format(Math.abs(r));
+    return (r > 0 ? '+' : r < 0 ? '-' : '') + abs;
+  }
+  function presetHours(regionIdx, seasonIdx) { return round2(REGIONS[regionIdx].hours * SEASONS[seasonIdx].mult); }
+  function matchPreset(hours) {
+    for (var r = 0; r < REGIONS.length; r++) {
+      for (var s = 0; s < SEASONS.length; s++) {
+        if (Math.abs(presetHours(r, s) - hours) < 0.005) return { region: r, season: s };
+      }
+    }
+    return { region: null, season: null };
+  }
+  /* 원리금균등 월 상환액 (PMT) */
+  function monthlyPmt(principalWon, annualRatePct, years) {
+    var n = Math.round((Number(years) || 0) * 12);
+    var p = Number(principalWon) || 0;
+    if (!(p > 0) || !(n > 0)) return 0;
+    var r = (Number(annualRatePct) || 0) / 100 / 12;
+    if (r <= 0) return Math.round(p / n);
+    var f = Math.pow(1 + r, n);
+    return Math.round(p * r * f / (f - 1));
+  }
+  /* 대출 상환 계획 (v2) — 거치기간(이자만 상환) + 상환 방식(원리금균등 / 원금균등)
+     · 거치기간 0년 + 원리금균등이면 기존 monthlyPmt(원금, 금리, 상환기간) 결과와 100% 동일.
+     · 거치기간 0~10년. 상환기간 이상이면 '상환기간 - 1년'으로 클램프(최소 1년은 상환)하고 clamped=true.
+     · 거치 중 월 납부액 = 원금 × 월금리(이자만) · 거치 후 상환 개월 = (상환기간 - 거치기간) × 12.
+     · 원금균등: 첫 달 = 원금/N + 원금×월금리, 마지막 달 = 원금/N + (원금/N)×월금리,
+       총 이자 = 원금×월금리×(N+1)/2 (닫힌 공식, 1원 반올림) + 거치 이자. N = 거치 후 상환 개월. */
+  function loanPlan(principalWon, annualRatePct, years, graceYears, method) {
+    var P = Number(principalWon) || 0;
+    var totalYears = Math.max(0, Number(years) || 0);
+    var totalMonths = Math.round(totalYears * 12);
+    var ratePct = Math.max(0, Number(annualRatePct) || 0);
+    var r = ratePct / 100 / 12;
+    var gYears = Math.max(0, Math.min(10, Math.floor(Number(graceYears) || 0)));
+    var clamped = false;
+    if (totalMonths > 0 && gYears * 12 >= totalMonths) {
+      gYears = Math.max(0, Math.floor(totalMonths / 12) - 1);
+      clamped = true;
+    }
+    var gMonths = gYears * 12;
+    var repayMonths = Math.max(0, totalMonths - gMonths);
+    var plan = {
+      valid: P > 0 && totalMonths > 0, principal: P, totalYears: totalYears, ratePct: ratePct, monthlyRate: r,
+      method: method === 'equalp' ? 'equalp' : 'annuity',
+      graceYears: gYears, graceMonths: gMonths, repayMonths: repayMonths, clamped: clamped,
+      gracePay: 0, monthly: 0, firstPay: 0, lastPay: 0, graceInterest: 0, totalInterest: 0
+    };
+    if (!plan.valid || repayMonths <= 0) return plan;
+    if (gMonths > 0) plan.gracePay = Math.round(P * r); /* 거치 중 월 이자 */
+    plan.graceInterest = gMonths * plan.gracePay;
+    if (plan.method === 'equalp') {
+      var per = P / repayMonths;
+      plan.firstPay = Math.round(per + P * r);
+      plan.lastPay = Math.round(per + per * r);
+      plan.monthly = plan.firstPay; /* 대표 월 상환액 = 첫 달(가장 큼) */
+      plan.totalInterest = plan.graceInterest + (r > 0 ? Math.round(P * r * (repayMonths + 1) / 2) : 0);
+    } else {
+      var pmt = monthlyPmt(P, ratePct, repayMonths / 12); /* 거치 0년이면 monthlyPmt(P, 금리, 상환기간)과 같은 호출 */
+      plan.monthly = pmt; plan.firstPay = pmt; plan.lastPay = pmt;
+      plan.totalInterest = plan.graceInterest + (r > 0 ? Math.max(0, pmt * repayMonths - P) : 0);
+    }
+    return plan;
+  }
+  function parseYmd(str) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || ''));
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var ms = Date.UTC(y, mo - 1, d);
+    var dt = new Date(ms);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return ms;
+  }
+  function daysUntilYmd(str, now) {
+    var ms = parseYmd(str);
+    if (ms == null) return null;
+    var todayMs = Date.UTC(now.y, now.m - 1, now.d);
+    return Math.round((ms - todayMs) / 86400000);
+  }
+  function parseNum(str) {
+    var s = String(str == null ? '' : str).replace(/,/g, '').trim().replace(/[^0-9.]/g, '');
+    if (!s) return 0;
+    var parts = s.split('.');
+    if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
+    var n = parseFloat(s);
+    return isFinite(n) && n >= 0 ? n : 0;
+  }
+  function sanitizeTyping(str, allowDecimal) {
+    var s = String(str).replace(/[^0-9.]/g, '');
+    if (!allowDecimal) return s.replace(/\./g, '');
+    var i = s.indexOf('.');
+    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '');
+    return s;
+  }
+  function formatInputValue(key, v) {
+    if (key === 'kw') return nf1.format(Number(v) || 0);
+    if (key === 'hours') return fmtHours(v);
+    return nf0.format(Math.round(Number(v) || 0));
+  }
+  function newId() {
+    return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function monthKey(y, m) { return y + '-' + pad2(m); }
+  function addMonths(y, m, delta) {
+    var idx = (y * 12 + (m - 1)) + delta;
+    return { y: Math.floor(idx / 12), m: (idx % 12) + 1 };
+  }
+
+  /* ---------- 계산 로직 ---------- */
+  /* 장기계약 낙찰가(원/MWh) → 고정단가(원/kWh): 기준가 86,350 + (낙찰가 - 86,350) × REC 가중치 */
+  function fixedContractUnit(bidPrice, weight) {
+    return Math.max(0, (LT_BASE_PRICE + (Number(bidPrice) - LT_BASE_PRICE) * Number(weight)) / 1000);
+  }
+  /* 현재 계약 방식이 장기계약일 때 적용 고정단가(원/kWh), 현물시장이면 null */
+  function unitPriceFor(v) {
+    if (v.contractMode !== 'fixed') return null;
+    if (v.fixedInputMode === 'unit') return Number(v.fixedUnitPrice) || 0;
+    return fixedContractUnit(v.fixedBidPrice, v.weight);
+  }
+  function compute(v) {
+    var kWh = v.kw * v.hours * v.days;
+    if (v.contractMode === 'fixed') {
+      var unitPrice = unitPriceFor(v);
+      var fixedSupply = Math.round(kWh * unitPrice);
+      var fixedVat = Math.round(fixedSupply * 0.1);
+      return {
+        mode: 'fixed', kWh: kWh, unitPrice: unitPrice,
+        smpRev: 0, recQty: 0, recRev: 0,
+        supply: fixedSupply, vat: fixedVat, total: fixedSupply + fixedVat
+      };
+    }
+    var smpRev = Math.round(kWh * v.smp);
+    var recQty = (kWh / 1000) * v.weight; /* 1REC = 1,000kWh × 가중치 */
+    var recRev = Math.round(recQty * v.rec);
+    var supply = smpRev + recRev;
+    var vat = Math.round(supply * 0.1);
+    return {
+      mode: 'spot', kWh: kWh, unitPrice: null,
+      smpRev: smpRev, recQty: recQty, recRev: recRev,
+      supply: supply, vat: vat, total: supply + vat
+    };
+  }
+
+  /* ---------- KST 날짜 및 D-Day ---------- */
+  function kstParts(ms) {
+    var d = new Date(ms + KST_OFFSET);
+    return {
+      y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(),
+      hh: d.getUTCHours(), mm: d.getUTCMinutes(), ss: d.getUTCSeconds(), wd: d.getUTCDay()
+    };
+  }
+  function nextOccurrence(day, now) {
+    var y = now.y, m = now.m;
+    if (now.d > day) {
+      m += 1;
+      if (m > 12) { m = 1; y += 1; }
+    }
+    var endMs = Date.UTC(y, m - 1, day, 23, 59, 59) - KST_OFFSET;
+    var todayStart = Date.UTC(now.y, now.m - 1, now.d);
+    var diffDays = Math.round((Date.UTC(y, m - 1, day) - todayStart) / 86400000);
+    var wd = new Date(Date.UTC(y, m - 1, day)).getUTCDay();
+    return { y: y, m: m, d: day, diffDays: diffDays, endMs: endMs, wd: wd };
+  }
+  function ddayText(diffDays) { return diffDays === 0 ? 'D-DAY' : 'D-' + diffDays; }
+  function countdownText(remainMs) {
+    if (remainMs < 0) remainMs = 0;
+    var totalSec = Math.floor(remainMs / 1000);
+    var days = Math.floor(totalSec / 86400);
+    var hours = Math.floor((totalSec % 86400) / 3600);
+    var mins = Math.floor((totalSec % 3600) / 60);
+    var secs = totalSec % 60;
+    var hms = pad2(hours) + '시간 ' + pad2(mins) + '분 ' + pad2(secs) + '초';
+    return days > 0 ? days + '일 ' + hms + ' 남음' : hms + ' 남음';
+  }
+
+  /* ---------- 상태 ---------- */
+  function defaultInputs() {
+    return {
+      kw: DEFAULT_INPUTS.kw, hours: DEFAULT_INPUTS.hours, smp: DEFAULT_INPUTS.smp, rec: DEFAULT_INPUTS.rec,
+      weight: DEFAULT_INPUTS.weight, days: DEFAULT_INPUTS.days,
+      contractMode: DEFAULT_INPUTS.contractMode, fixedInputMode: DEFAULT_INPUTS.fixedInputMode,
+      fixedBidPrice: DEFAULT_INPUTS.fixedBidPrice, fixedUnitPrice: DEFAULT_INPUTS.fixedUnitPrice
+    };
+  }
+  function validFixedBid(v) {
+    return (typeof v === 'number' && isFinite(v) && v >= 0 && v <= 1000000) ? v : DEFAULT_INPUTS.fixedBidPrice;
+  }
+  function validFixedUnit(v) {
+    return (typeof v === 'number' && isFinite(v) && v >= 0 && v <= 1000) ? v : DEFAULT_INPUTS.fixedUnitPrice;
+  }
+  function readInputs() {
+    var saved = loadJSON(STORE.inputs, null);
+    var out = defaultInputs();
+    if (saved && typeof saved === 'object') {
+      ['kw', 'hours', 'smp', 'rec'].forEach(function (k) {
+        if (typeof saved[k] === 'number' && isFinite(saved[k]) && saved[k] >= 0) out[k] = saved[k];
+      });
+      if (WEIGHTS.indexOf(Number(saved.weight)) >= 0) out.weight = Number(saved.weight);
+      if (DAYS.indexOf(Number(saved.days)) >= 0) out.days = Number(saved.days);
+      /* 계약 방식 키가 없는 기존 저장값은 현물시장('spot')으로 동작 */
+      if (CONTRACT_MODES.indexOf(saved.contractMode) >= 0) out.contractMode = saved.contractMode;
+      if (FIXED_INPUT_MODES.indexOf(saved.fixedInputMode) >= 0) out.fixedInputMode = saved.fixedInputMode;
+      out.fixedBidPrice = validFixedBid(saved.fixedBidPrice);
+      out.fixedUnitPrice = validFixedUnit(saved.fixedUnitPrice);
+    }
+    return out;
+  }
+  function numOr(v, fb) {
+    return (typeof v === 'number' && isFinite(v) && v >= 0) ? v : fb;
+  }
+  function readPlants() {
+    var arr = loadJSON(STORE.plants, []);
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(function (p) {
+      return p && typeof p === 'object' && typeof p.name === 'string' && p.name.trim() !== '';
+    }).slice(0, MAX_PLANTS).map(function (p) {
+      return {
+        id: typeof p.id === 'string' && p.id ? p.id : newId(),
+        name: p.name.trim().slice(0, 20),
+        kw: numOr(p.kw, DEFAULT_INPUTS.kw),
+        hours: numOr(p.hours, DEFAULT_INPUTS.hours),
+        smp: numOr(p.smp, DEFAULT_INPUTS.smp),
+        rec: numOr(p.rec, DEFAULT_INPUTS.rec),
+        weight: WEIGHTS.indexOf(Number(p.weight)) >= 0 ? Number(p.weight) : DEFAULT_INPUTS.weight,
+        days: DAYS.indexOf(Number(p.days)) >= 0 ? Number(p.days) : DEFAULT_INPUTS.days,
+        contractMode: CONTRACT_MODES.indexOf(p.contractMode) >= 0 ? p.contractMode : DEFAULT_INPUTS.contractMode,
+        fixedInputMode: FIXED_INPUT_MODES.indexOf(p.fixedInputMode) >= 0 ? p.fixedInputMode : DEFAULT_INPUTS.fixedInputMode,
+        fixedBidPrice: validFixedBid(p.fixedBidPrice),
+        fixedUnitPrice: validFixedUnit(p.fixedUnitPrice),
+        savedAt: numOr(p.savedAt, 0)
+      };
+    });
+  }
+  function readChecks() {
+    var v = loadJSON(STORE.checks, {});
+    return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  }
+  function readNetcost() {
+    var saved = loadJSON(STORE.netcost, null);
+    var out = {
+      agency: NET_DEFAULT.agency, otherCost: NET_DEFAULT.otherCost,
+      loanPrincipal: NET_DEFAULT.loanPrincipal, loanRate: NET_DEFAULT.loanRate, loanYears: NET_DEFAULT.loanYears,
+      loanGraceYears: NET_DEFAULT.loanGraceYears, loanMethod: NET_DEFAULT.loanMethod
+    };
+    if (saved && typeof saved === 'object') {
+      out.agency = !!saved.agency;
+      out.otherCost = numOr(Number(saved.otherCost), NET_DEFAULT.otherCost);
+      out.loanPrincipal = numOr(Number(saved.loanPrincipal), NET_DEFAULT.loanPrincipal);
+      out.loanRate = numOr(Number(saved.loanRate), NET_DEFAULT.loanRate);
+      out.loanYears = numOr(Number(saved.loanYears), NET_DEFAULT.loanYears);
+      /* v2: 저장값이 없으면 거치 0년 · 원리금균등 (기존 동작 유지) */
+      out.loanGraceYears = Math.min(10, Math.max(0, Math.floor(numOr(Number(saved.loanGraceYears), NET_DEFAULT.loanGraceYears))));
+      out.loanMethod = LOAN_METHODS.indexOf(saved.loanMethod) >= 0 ? saved.loanMethod : 'annuity';
+    }
+    return out;
+  }
+  function readLogs() {
+    var arr = loadJSON(STORE.logs, []);
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    arr.forEach(function (x) {
+      if (!x || typeof x !== 'object') return;
+      if (typeof x.month !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(x.month)) return;
+      var plant = (typeof x.plant === 'string' && x.plant.trim()) ? x.plant.trim().slice(0, 20) : '솔라1호';
+      out.push({
+        id: typeof x.id === 'string' && x.id ? x.id : newId(),
+        month: x.month,
+        plant: plant,
+        kwh: numOr(Number(x.kwh), 0),
+        revenue: numOr(Number(x.revenue), 0),
+        savedAt: numOr(Number(x.savedAt), 0)
+      });
+    });
+    return out;
+  }
+  function readExpiry() {
+    var arr = loadJSON(STORE.expiry, []);
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    arr.forEach(function (x) {
+      if (!x || typeof x !== 'object') return;
+      var plant = (typeof x.plant === 'string' && x.plant.trim()) ? x.plant.trim().slice(0, 20) : '솔라1호';
+      var cert = parseYmd(x.certDate) != null ? x.certDate : '';
+      var insp = parseYmd(x.inspectDate) != null ? x.inspectDate : '';
+      if (!cert && !insp) return;
+      out.push({
+        id: typeof x.id === 'string' && x.id ? x.id : newId(),
+        plant: plant, certDate: cert, inspectDate: insp,
+        updatedAt: numOr(Number(x.updatedAt), 0)
+      });
+    });
+    return out;
+  }
+
+  /* ---------- 탭 2: 현물 vs 장기계약 기본값 ---------- */
+  var CMP_DEFAULT = {
+    spotTrend: -2,        /* 현물 합산 단가 연 변동률 (%) */
+    recScenario: -3,      /* REC 추가 하락률 (%): 0 / -3 / -7 */
+    mode: 'fixed',        /* 'fixed' = 합산 고정단가 직접 입력, 'bid' = 입찰 낙찰가(SMP+1REC) 환산 */
+    fixedPrice: 146.9,    /* 원/kWh — 2026년 2차 공고 상한가(육지·2021~2026년 준공·SMP+1REC) 예시값 */
+    bidPrice: 146915,     /* 원/MWh — 같은 상한가 */
+    contractYears: 20,    /* 15 / 20 */
+    degradation: 0.5      /* 패널 출력 저하율 (%/년) */
+  };
+  var REC_SCENARIOS = [0, -3, -7];
+  var LT_MODES = ['fixed', 'bid'];
+  var LT_YEARS = [15, 20];
+  function readCompare() {
+    var saved = loadJSON(STORE.compare, null);
+    var out = {
+      spotTrend: CMP_DEFAULT.spotTrend, recScenario: CMP_DEFAULT.recScenario, mode: CMP_DEFAULT.mode,
+      fixedPrice: CMP_DEFAULT.fixedPrice, bidPrice: CMP_DEFAULT.bidPrice,
+      contractYears: CMP_DEFAULT.contractYears, degradation: CMP_DEFAULT.degradation
+    };
+    if (saved && typeof saved === 'object') {
+      if (typeof saved.spotTrend === 'number' && isFinite(saved.spotTrend)) {
+        out.spotTrend = Math.min(5, Math.max(-10, Math.round(saved.spotTrend * 2) / 2));
+      }
+      if (REC_SCENARIOS.indexOf(Number(saved.recScenario)) >= 0) out.recScenario = Number(saved.recScenario);
+      if (LT_MODES.indexOf(saved.mode) >= 0) out.mode = saved.mode;
+      if (typeof saved.fixedPrice === 'number' && isFinite(saved.fixedPrice) && saved.fixedPrice >= 0 && saved.fixedPrice <= 1000) out.fixedPrice = saved.fixedPrice;
+      if (typeof saved.bidPrice === 'number' && isFinite(saved.bidPrice) && saved.bidPrice >= 0 && saved.bidPrice <= 1000000) out.bidPrice = saved.bidPrice;
+      if (LT_YEARS.indexOf(Number(saved.contractYears)) >= 0) out.contractYears = Number(saved.contractYears);
+      if (typeof saved.degradation === 'number' && isFinite(saved.degradation) && saved.degradation >= 0 && saved.degradation <= 10) out.degradation = saved.degradation;
+    }
+    return out;
+  }
+
+  /* ---------- DOM ---------- */
+  function $(id) { return document.getElementById(id); }
+  var els = {
+    tabs: Array.prototype.slice.call(document.querySelectorAll('.tab')),
+    tabCalc: $('tab-calc'), tabCompare: $('tab-compare'), tabLog: $('tab-log'), tabDday: $('tab-dday'), tabDdayBadge: $('tabDdayBadge'),
+    panelCalc: $('panel-calc'), panelCompare: $('panel-compare'), panelLog: $('panel-log'), panelDday: $('panel-dday'),
+    kw: $('kw'), hours: $('hours'), smp: $('smp'), rec: $('rec'),
+    regionChips: $('regionChips'), seasonChips: $('seasonChips'),
+    weightSeg: $('weightSeg'), daysSeg: $('daysSeg'), resetBtn: $('resetBtn'),
+    contractModeSeg: $('contractModeSeg'), fixedInputModeSeg: $('fixedInputModeSeg'),
+    smpField: $('smpField'), recField: $('recField'), weightBlock: $('weightBlock'),
+    fixedInputBlock: $('fixedInputBlock'), fixedBidBlock: $('fixedBidBlock'), fixedUnitBlock: $('fixedUnitBlock'),
+    fixedBidPrice: $('fixedBidPrice'), fixedUnitPrice: $('fixedUnitPrice'), fixedCalcNote: $('fixedCalcNote'),
+    basisPill: $('basisPill'), outTitle: $('outTitle'),
+    outKwh: $('outKwh'), outSmp: $('outSmp'), outRec: $('outRec'), outRecSub: $('outRecSub'),
+    rowOutSmp: $('rowOutSmp'), rowOutRec: $('rowOutRec'), rowOutFixedUnit: $('rowOutFixedUnit'),
+    outFixedUnit: $('outFixedUnit'), outFixedSub: $('outFixedSub'),
+    netModePill: $('netModePill'),
+    outSupply: $('outSupply'), outVat: $('outVat'), outTotal: $('outTotal'),
+    agencyToggle: $('agencyToggle'), otherCost: $('otherCost'), loanPrincipal: $('loanPrincipal'),
+    loanRate: $('loanRate'), loanYears: $('loanYears'), loanGraceYears: $('loanGraceYears'),
+    loanMethodSeg: $('loanMethodSeg'), loanCompare: $('loanCompare'),
+    loanGraceTerm: $('loanGraceTerm'), loanAfterTerm: $('loanAfterTerm'),
+    loanGraceNet: $('loanGraceNet'), loanAfterNet: $('loanAfterNet'),
+    loanGraceSub: $('loanGraceSub'), loanAfterSub: $('loanAfterSub'),
+    loanPmtPill: $('loanPmtPill'), loanNote: $('loanNote'),
+    netRevVal: $('netRevVal'), netFixedVal: $('netFixedVal'), netAgencyVal: $('netAgencyVal'),
+    netOtherVal: $('netOtherVal'), netLoanVal: $('netLoanVal'), netLoanLabel: $('netLoanLabel'), netTotalBasis: $('netTotalBasis'), netMonthRow: $('netMonthRow'),
+    netYearRow: $('netYearRow'), netMonthly: $('netMonthly'), netAnnual: $('netAnnual'),
+    logForm: $('logForm'), logBasisPill: $('logBasisPill'), logMonth: $('logMonth'), logPlant: $('logPlant'),
+    logKwh: $('logKwh'), logRev: $('logRev'), logCompare: $('logCompare'), logSaveBtn: $('logSaveBtn'),
+    logMsg: $('logMsg'), logCount: $('logCount'), logList: $('logList'), logEmpty: $('logEmpty'),
+    logPlantOptions: $('logPlantOptions'),
+    expiryForm: $('expiryForm'), expPlant: $('expPlant'), certDate: $('certDate'), inspectDate: $('inspectDate'),
+    expMsg: $('expMsg'), expiryList: $('expiryList'), expiryEmpty: $('expiryEmpty'), expPlantOptions: $('expPlantOptions'),
+    saveForm: $('saveForm'), plantName: $('plantName'), saveMsg: $('saveMsg'),
+    plantsCount: $('plantsCount'), plantsEmpty: $('plantsEmpty'), plantList: $('plantList'),
+    todayText: $('todayText'), nextDday: $('nextDday'), nextTitle: $('nextTitle'),
+    nextDate: $('nextDate'), nextCountdown: $('nextCountdown'),
+    prevMonth: $('prevMonth'), nextMonth: $('nextMonth'), monthLabel: $('monthLabel'),
+    progressFill: $('progressFill'), progressText: $('progressText'), checkList: $('checkList'),
+    compareResetBtn: $('compareResetBtn'),
+    cmpSpotPrice: $('cmpSpotPrice'), cmpSpotSub: $('cmpSpotSub'),
+    spotTrend: $('spotTrend'), spotTrendVal: $('spotTrendVal'), recScenarioSeg: $('recScenarioSeg'),
+    ltModeSeg: $('ltModeSeg'), fixedPriceBlock: $('fixedPriceBlock'), bidPriceBlock: $('bidPriceBlock'),
+    fixedPrice: $('fixedPrice'), bidPrice: $('bidPrice'), ltCalcNote: $('ltCalcNote'),
+    ltYearsSeg: $('ltYearsSeg'), degradation: $('degradation'),
+    cmpBasisPill: $('cmpBasisPill'),
+    cmpSpotMonthly: $('cmpSpotMonthly'), cmpLtMonthly: $('cmpLtMonthly'),
+    cmpSpotUnit: $('cmpSpotUnit'), cmpLtUnit: $('cmpLtUnit'),
+    cmpSpotBar: $('cmpSpotBar'), cmpLtBar: $('cmpLtBar'),
+    cmpLtTagYears: $('cmpLtTagYears'), cmpMonthlyDiff: $('cmpMonthlyDiff'),
+    cmpBreakeven: $('cmpBreakeven'), cmpBreakevenSentence: $('cmpBreakevenSentence'), cmpBreakevenMargin: $('cmpBreakevenMargin'),
+    cmpChart: $('cmpChart'), cmpChartCaption: $('cmpChartCaption'), cmpChartYears: $('cmpChartYears'), cmpChartNote: $('cmpChartNote'),
+    toast: $('toast')
+  };
+  var weightBtns = Array.prototype.slice.call(els.weightSeg.querySelectorAll('button'));
+  var dayBtns = Array.prototype.slice.call(els.daysSeg.querySelectorAll('button'));
+  var contractModeBtns = Array.prototype.slice.call(els.contractModeSeg.querySelectorAll('button'));
+  var fixedInputModeBtns = Array.prototype.slice.call(els.fixedInputModeSeg.querySelectorAll('button'));
+  var loanMethodBtns = Array.prototype.slice.call(els.loanMethodSeg.querySelectorAll('button'));
+  var recScenarioBtns = Array.prototype.slice.call(els.recScenarioSeg.querySelectorAll('button'));
+  var ltModeBtns = Array.prototype.slice.call(els.ltModeSeg.querySelectorAll('button'));
+  var ltYearsBtns = Array.prototype.slice.call(els.ltYearsSeg.querySelectorAll('button'));
+  var regionBtns = Array.prototype.slice.call(els.regionChips.querySelectorAll('button'));
+  var seasonBtns = Array.prototype.slice.call(els.seasonChips.querySelectorAll('button'));
+
+  var inputs = readInputs();
+  var cmp = readCompare();
+  var plants = readPlants();
+  var net = readNetcost();
+  var logs = readLogs();
+  var expiryItems = readExpiry();
+  var logDraft = { kwh: 0, revenue: 0 };
+  var viewOffset = 0;     /* 체크리스트로 보는 달 (0 = 이번 달) */
+  var dayStamp = '';      /* 날짜가 바뀌었는지 비교용 */
+  var toastTimer = null;
+
+  /* ---------- 토스트 ---------- */
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('is-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('is-show'); }, 2200);
+  }
+
+  /* ---------- 탭 전환 ---------- */
+  function switchTab(name) {
+    els.tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    els.panelCalc.hidden = name !== 'calc';
+    els.panelCompare.hidden = name !== 'compare';
+    els.panelLog.hidden = name !== 'log';
+    els.panelDday.hidden = name !== 'dday';
+    if (name === 'compare') renderCompare();
+    if (name === 'log') renderLog();
+    if (name === 'dday') tickDday();
+  }
+  els.tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { switchTab(tab.getAttribute('data-tab')); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var next = els.tabs[(i + (e.key === 'ArrowRight' ? 1 : els.tabs.length - 1)) % els.tabs.length];
+      next.focus();
+      switchTab(next.getAttribute('data-tab'));
+    });
+  });
+
+  /* ---------- 탭 1: 입력 ---------- */
+  function syncInputsUI(skipFocused) {
+    ['kw', 'hours', 'smp', 'rec'].forEach(function (k) {
+      var el = els[k];
+      if (skipFocused && document.activeElement === el) return;
+      el.value = formatInputValue(k, inputs[k]);
+    });
+    weightBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-weight')) === inputs.weight ? 'true' : 'false');
+    });
+    dayBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-days')) === inputs.days ? 'true' : 'false');
+    });
+  }
+  function renderCalc() {
+    var r = compute(inputs);
+    var isFixed = inputs.contractMode === 'fixed';
+    els.outKwh.textContent = fmt1(r.kWh);
+    els.outTitle.textContent = isFixed ? '월 예상 매출' : '월 예상 수익';
+    els.rowOutSmp.hidden = isFixed;
+    els.rowOutRec.hidden = isFixed;
+    els.outRecSub.hidden = isFixed;
+    els.rowOutFixedUnit.hidden = !isFixed;
+    els.outFixedSub.hidden = !isFixed;
+    if (isFixed) {
+      els.outFixedUnit.textContent = fmtUnit(r.unitPrice);
+      if (inputs.fixedInputMode === 'bid') {
+        els.outFixedSub.textContent = '환산식: 86,350 + (낙찰가 ' + fmtWon(inputs.fixedBidPrice) + ' - 86,350) × 가중치 '
+          + fmtWeight(inputs.weight) + ' = ' + fmtWon(r.unitPrice * 1000) + '원/MWh';
+        els.fixedCalcNote.innerHTML = '환산 고정단가 <b>' + fmtUnit(r.unitPrice) + '원/kWh</b> (' + fmtWon(r.unitPrice * 1000)
+          + '원/MWh) = 기준가 86,350 + (낙찰가 ' + fmtWon(inputs.fixedBidPrice) + ' - 86,350) × 가중치 ' + fmtWeight(inputs.weight)
+          + ' · 월 공급가 <b>' + fmtWon(r.supply) + '원</b>';
+      } else {
+        els.outFixedSub.textContent = '합산 고정단가 직접 입력 · 월 ' + fmt1(r.kWh) + 'kWh × ' + fmtUnit(r.unitPrice) + '원/kWh';
+        els.fixedCalcNote.innerHTML = '합산 고정단가 <b>' + fmtUnit(r.unitPrice) + '원/kWh</b> · 월 공급가 <b>' + fmtWon(r.supply)
+          + '원</b> (' + fmt1(r.kWh) + 'kWh, VAT 별도)';
+      }
+    } else {
+      els.outSmp.textContent = fmtWon(r.smpRev);
+      els.outRec.textContent = fmtWon(r.recRev);
+      els.outRecSub.textContent = 'REC ' + fmt2(r.recQty) + ' · 1,000kWh × 가중치 ' + fmtWeight(inputs.weight) + ' × ' + fmtWon(inputs.rec) + '원';
+    }
+    els.outSupply.textContent = fmtWon(r.supply);
+    els.outVat.textContent = fmtWon(r.vat);
+    els.outTotal.textContent = fmtWon(r.total);
+    els.basisPill.textContent = fmt1(inputs.kw) + 'kW · ' + fmtHours(inputs.hours) + 'h · ' + inputs.days + '일';
+    syncPresetUI();
+    renderNet();
+    renderCompare();
+  }
+
+  /* ---------- 탭 1: 계약 방식 (현물시장 ↔ 장기계약) ---------- */
+  function syncContractUI() {
+    var isFixed = inputs.contractMode === 'fixed';
+    var isUnit = isFixed && inputs.fixedInputMode === 'unit';
+    contractModeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-contract-mode') === inputs.contractMode ? 'true' : 'false');
+    });
+    fixedInputModeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-fixed-mode') === inputs.fixedInputMode ? 'true' : 'false');
+    });
+    els.smpField.hidden = isFixed;
+    els.recField.hidden = isFixed;
+    els.fixedInputBlock.hidden = !isFixed;
+    els.fixedBidBlock.hidden = isUnit;
+    els.fixedUnitBlock.hidden = !isUnit;
+    els.weightBlock.hidden = isUnit; /* 현물시장 · 낙찰가 모드에서는 REC 가중치를 그대로 노출 */
+    if (document.activeElement !== els.fixedBidPrice) els.fixedBidPrice.value = fmtWon(inputs.fixedBidPrice);
+    if (document.activeElement !== els.fixedUnitPrice) els.fixedUnitPrice.value = fmtUnit(inputs.fixedUnitPrice);
+  }
+  contractModeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mode = b.getAttribute('data-contract-mode');
+      if (inputs.contractMode === mode) return;
+      inputs.contractMode = mode;
+      saveJSON(STORE.inputs, inputs);
+      syncContractUI();
+      renderCalc();
+    });
+  });
+  fixedInputModeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mode = b.getAttribute('data-fixed-mode');
+      if (inputs.fixedInputMode === mode) return;
+      inputs.fixedInputMode = mode;
+      saveJSON(STORE.inputs, inputs);
+      syncContractUI();
+      renderCalc();
+    });
+  });
+  function bindFixedNum(el, key, allowDecimal, max, formatter) {
+    el.addEventListener('focus', function () {
+      el.value = allowDecimal ? String(inputs[key]) : String(Math.round(inputs[key]));
+    });
+    el.addEventListener('input', function () {
+      var clean = sanitizeTyping(el.value, allowDecimal);
+      if (clean !== el.value) el.value = clean;
+      var n = parseNum(clean);
+      if (n > max) n = max;
+      inputs[key] = n;
+      saveJSON(STORE.inputs, inputs);
+      renderCalc();
+    });
+    el.addEventListener('blur', function () { el.value = formatter(inputs[key]); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+  }
+  bindFixedNum(els.fixedBidPrice, 'fixedBidPrice', false, 1000000, fmtWon);
+  bindFixedNum(els.fixedUnitPrice, 'fixedUnitPrice', true, 1000, fmtUnit);
+
+  ['kw', 'hours', 'smp', 'rec'].forEach(function (key) {
+    var el = els[key];
+    el.addEventListener('focus', function () { el.value = String(inputs[key]); });
+    el.addEventListener('input', function () {
+      var allowDecimal = key === 'kw' || key === 'hours';
+      var clean = sanitizeTyping(el.value, allowDecimal);
+      if (clean !== el.value) el.value = clean;
+      inputs[key] = parseNum(clean);
+      saveJSON(STORE.inputs, inputs);
+      renderCalc();
+    });
+    el.addEventListener('blur', function () { el.value = formatInputValue(key, inputs[key]); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+  });
+
+  weightBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      inputs.weight = Number(b.getAttribute('data-weight'));
+      saveJSON(STORE.inputs, inputs);
+      syncInputsUI(true);
+      renderCalc();
+    });
+  });
+  dayBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      inputs.days = Number(b.getAttribute('data-days'));
+      saveJSON(STORE.inputs, inputs);
+      syncInputsUI(true);
+      renderCalc();
+    });
+  });
+  els.resetBtn.addEventListener('click', function () {
+    inputs = defaultInputs();
+    saveJSON(STORE.inputs, inputs);
+    syncInputsUI(false);
+    syncContractUI();
+    renderCalc();
+    clearSaveMsg();
+    toast('기본값으로 되돌렸습니다');
+  });
+
+  /* ---------- 탭 1: 지역·계절 프리셋 ---------- */
+  function syncPresetUI() {
+    var m = matchPreset(inputs.hours);
+    regionBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', m.region != null && Number(b.getAttribute('data-region')) === m.region ? 'true' : 'false');
+    });
+    seasonBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', m.season != null && Number(b.getAttribute('data-season')) === m.season ? 'true' : 'false');
+    });
+  }
+  function applyPresetHours(regionIdx, seasonIdx) {
+    inputs.hours = presetHours(regionIdx, seasonIdx);
+    saveJSON(STORE.inputs, inputs);
+    syncInputsUI(true);
+    renderCalc();
+    toast('일평균 발전시간 ' + fmtHours(inputs.hours) + 'h 적용');
+  }
+  regionBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = Number(b.getAttribute('data-region'));
+      var m = matchPreset(inputs.hours);
+      var s = m.season != null ? m.season : 0;
+      applyPresetHours(r, s);
+    });
+  });
+  seasonBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var s = Number(b.getAttribute('data-season'));
+      var m = matchPreset(inputs.hours);
+      var r = m.region != null ? m.region : 1; /* 직접 입력한 시간이면 충청(3.6h) 기준 */
+      applyPresetHours(r, s);
+    });
+  });
+
+  /* ---------- 탭 1: 월 순수익 (실수령) ---------- */
+  function renderNet() {
+    var r = compute(inputs);
+    var agencyCost = net.agency ? AGENCY_COST : 0;
+    var otherCost = Math.round(Number(net.otherCost) || 0);
+    var principalWon = (Number(net.loanPrincipal) || 0) * 10000;
+    var plan = loanPlan(principalWon, net.loanRate, net.loanYears, net.loanGraceYears, net.loanMethod);
+    var base = r.supply - FIXED_TOTAL - agencyCost - otherCost;
+    var pmt = plan.monthly; /* 대표 월 상환액: 원리금균등=매월, 원금균등=첫 달 */
+    var monthly = base - pmt;
+    var annual = monthly * 12;
+
+    els.netRevVal.textContent = fmtWon(r.supply);
+    els.netFixedVal.textContent = '-' + fmtWon(FIXED_TOTAL);
+    els.netAgencyVal.textContent = agencyCost ? '-' + fmtWon(agencyCost) : '0';
+    els.netOtherVal.textContent = otherCost ? '-' + fmtWon(otherCost) : '0';
+    els.netLoanVal.textContent = pmt ? '-' + fmtWon(pmt) : '0';
+    els.netMonthRow.textContent = fmtWonSigned(monthly);
+    els.netYearRow.textContent = fmtWonSigned(annual);
+    els.netMonthly.textContent = fmtWonSigned(monthly);
+    els.netAnnual.textContent = fmtWonSigned(annual);
+    els.netModePill.textContent = (inputs.contractMode === 'fixed' ? '장기' : '현물') + ' · VAT 별도';
+
+    var hasGrace = plan.valid && plan.graceMonths > 0;
+    var isEqualP = plan.valid && plan.method === 'equalp' && pmt > 0;
+    /* 거치 0년 · 원리금균등이면 기존 라벨 그대로 */
+    els.netLoanLabel.textContent = '대출 원리금'
+      + (isEqualP ? (hasGrace ? ' (상환 시작 후·첫 달)' : ' (첫 달)') : (hasGrace ? ' (상환 시작 후)' : ''));
+    els.netTotalBasis.textContent = hasGrace ? '(실수령, VAT 별도 · 상환 시작 후 기준)' : '(실수령, VAT 별도 기준)';
+
+    /* 거치 중 vs 상환 시작 후 월 순수익 비교 — 거치기간 > 0 이고 대출 원금 > 0 일 때만 */
+    if (hasGrace) {
+      els.loanCompare.hidden = false;
+      els.loanGraceTerm.textContent = nf0.format(plan.graceYears) + '년';
+      els.loanAfterTerm.textContent = nf0.format(Math.round(plan.repayMonths / 12)) + '년';
+      els.loanGraceNet.textContent = fmtWonSigned(base - plan.gracePay);
+      els.loanAfterNet.textContent = fmtWonSigned(monthly);
+      els.loanGraceSub.textContent = '월 이자 ' + fmtWon(plan.gracePay) + '원 차감';
+      els.loanAfterSub.textContent = (isEqualP ? '첫 달 원리금 ' : '월 원리금 ') + fmtWon(pmt) + '원 차감';
+    } else {
+      els.loanCompare.hidden = true;
+    }
+
+    var clampedNote = plan.clamped
+      ? ' · 거치기간은 상환기간보다 짧아야 해 ' + nf0.format(plan.graceYears) + '년 기준으로 계산합니다'
+      : '';
+
+    if (plan.valid && pmt > 0) {
+      if (isEqualP) {
+        var alt = loanPlan(principalWon, net.loanRate, net.loanYears, net.loanGraceYears, 'annuity');
+        var diff = alt.totalInterest - plan.totalInterest;
+        els.loanPmtPill.textContent = (hasGrace ? '상환 후 첫 달 ' : '첫 달 ') + fmtWon(pmt) + '원';
+        els.loanNote.innerHTML = '원금균등 상환 · 첫 달 <b>' + fmtWon(plan.firstPay) + '원</b> → 마지막 달 <b>' + fmtWon(plan.lastPay) + '원</b>'
+          + ' · 총 이자 <b>' + fmtWon(plan.totalInterest) + '원</b>'
+          + (hasGrace ? ' (거치 ' + nf0.format(plan.graceYears) + '년 이자 ' + fmtWon(plan.graceInterest) + '원 포함)' : '')
+          + '<br>원리금균등(총 이자 ' + fmtWon(alt.totalInterest) + '원)' + (diff > 0 ? '보다 ' + fmtWon(diff) + '원 적습니다' : diff < 0 ? '보다 ' + fmtWon(-diff) + '원 많습니다' : '과 같습니다')
+          + clampedNote;
+      } else if (hasGrace) {
+        els.loanPmtPill.textContent = '월 ' + fmtWon(pmt) + '원';
+        els.loanNote.innerHTML = '원리금균등 상환 · 거치 ' + nf0.format(plan.graceYears) + '년(월 이자 <b>' + fmtWon(plan.gracePay) + '원</b>) → 상환 '
+          + nf0.format(Math.round(plan.repayMonths / 12)) + '년 · 대출 ' + fmtWon(net.loanPrincipal) + '만 원 · 연 ' + nf2.format(net.loanRate)
+          + '% → 상환 시작 후 월 <b>' + fmtWon(pmt) + '원</b>' + clampedNote;
+      } else {
+        /* 거치 0년 · 원리금균등 — 기존과 100% 동일 문구 */
+        els.loanPmtPill.textContent = '월 ' + fmtWon(pmt) + '원';
+        els.loanNote.innerHTML = '원리금균등 상환 · 대출 ' + fmtWon(net.loanPrincipal) + '만 원 · 연 ' + nf2.format(net.loanRate)
+          + '% · ' + nf0.format(Math.round(net.loanYears)) + '년 → 월 <b>' + fmtWon(pmt) + '원</b>' + clampedNote;
+      }
+    } else if ((Number(net.loanPrincipal) || 0) > 0 && !((Number(net.loanYears) || 0) > 0)) {
+      els.loanPmtPill.textContent = '기간 확인';
+      els.loanNote.textContent = '상환 기간(년)을 입력하면 월 원리금을 계산합니다.';
+    } else {
+      els.loanPmtPill.textContent = '대출 없음';
+      els.loanNote.textContent = '대출이 있으면 원금(만 원)·연 금리·상환 기간을 입력하세요. 원리금균등 방식으로 월 원리금을 자동 계산합니다.';
+    }
+  }
+  function syncNetUI() {
+    els.agencyToggle.checked = !!net.agency;
+    if (document.activeElement !== els.otherCost) els.otherCost.value = fmtWon(net.otherCost);
+    if (document.activeElement !== els.loanPrincipal) els.loanPrincipal.value = fmtWon(net.loanPrincipal);
+    if (document.activeElement !== els.loanRate) els.loanRate.value = nf2.format(net.loanRate);
+    if (document.activeElement !== els.loanYears) els.loanYears.value = nf0.format(Math.round(net.loanYears));
+    if (document.activeElement !== els.loanGraceYears) els.loanGraceYears.value = nf0.format(Math.round(net.loanGraceYears));
+    loanMethodBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-loan-method') === net.loanMethod ? 'true' : 'false');
+    });
+  }
+  function bindNetNum(el, key, allowDecimal, max, formatter) {
+    el.addEventListener('focus', function () {
+      el.value = allowDecimal ? String(net[key]) : String(Math.round(net[key]));
+    });
+    el.addEventListener('input', function () {
+      var clean = sanitizeTyping(el.value, allowDecimal);
+      if (clean !== el.value) el.value = clean;
+      var n = parseNum(clean);
+      if (n > max) n = max;
+      net[key] = n;
+      saveJSON(STORE.netcost, net);
+      renderNet();
+    });
+    el.addEventListener('blur', function () { el.value = formatter(net[key]); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+  }
+  bindNetNum(els.otherCost, 'otherCost', false, 100000000, fmtWon);
+  bindNetNum(els.loanPrincipal, 'loanPrincipal', false, 1000000, fmtWon);
+  bindNetNum(els.loanRate, 'loanRate', true, 30, function (v) { return nf2.format(v); });
+  bindNetNum(els.loanYears, 'loanYears', false, 50, function (v) { return nf0.format(Math.round(v)); });
+  bindNetNum(els.loanGraceYears, 'loanGraceYears', false, 10, function (v) { return nf0.format(Math.round(v)); });
+  loanMethodBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var method = b.getAttribute('data-loan-method');
+      if (net.loanMethod === method) return;
+      net.loanMethod = method;
+      saveJSON(STORE.netcost, net);
+      syncNetUI();
+      renderNet();
+    });
+  });
+  els.agencyToggle.addEventListener('change', function () {
+    net.agency = !!els.agencyToggle.checked;
+    saveJSON(STORE.netcost, net);
+    renderNet();
+  });
+
+  /* ---------- 탭 1: 내 발전소 저장 ---------- */
+  function clearSaveMsg() { els.saveMsg.textContent = ''; }
+  function renderPlants() {
+    els.plantsCount.textContent = plants.length + ' / ' + MAX_PLANTS;
+    els.plantsEmpty.hidden = plants.length > 0;
+    els.plantList.textContent = '';
+    var frag = document.createDocumentFragment();
+    plants.forEach(function (p) {
+      var r = compute(p);
+      var isFixed = p.contractMode === 'fixed';
+      var li = document.createElement('li');
+      li.className = 'plant';
+      var load = document.createElement('button');
+      load.type = 'button';
+      load.className = 'plant-load';
+      load.setAttribute('data-load', p.id);
+      var title = document.createElement('span');
+      title.className = 'plant-title';
+      var nm = document.createElement('span');
+      nm.className = 'plant-name';
+      nm.textContent = p.name;
+      var badge = document.createElement('span');
+      badge.className = 'plant-badge ' + (isFixed ? 'is-fixed' : 'is-spot');
+      badge.textContent = isFixed ? '장기' : '현물';
+      title.appendChild(nm);
+      title.appendChild(badge);
+      var meta = document.createElement('span');
+      meta.className = 'plant-meta';
+      meta.textContent = '월 예상 총액 ' + fmtWon(r.total) + '원';
+      var params = document.createElement('span');
+      params.className = 'plant-params';
+      if (isFixed) {
+        /* 좁은 화면(≤380px)에서는 고정단가가 잘리지 않게 발전량 접두어를 접어 둠 */
+        var vol = document.createElement('span');
+        vol.className = 'plant-vol';
+        vol.textContent = fmt1(p.kw) + 'kW · ' + fmtHours(p.hours) + 'h · ' + p.days + '일 · ';
+        params.appendChild(vol);
+        params.appendChild(document.createTextNode('고정 ' + fmtUnit(r.unitPrice) + '원/kWh'));
+      } else {
+        params.textContent = fmt1(p.kw) + 'kW · ' + fmtHours(p.hours) + 'h · ' + p.days + '일 · REC ' + fmtWeight(p.weight);
+      }
+      load.appendChild(title);
+      load.appendChild(meta);
+      load.appendChild(params);
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'plant-del';
+      del.setAttribute('data-del', p.id);
+      del.setAttribute('aria-label', p.name + ' 삭제');
+      del.textContent = '삭제';
+      li.appendChild(load);
+      li.appendChild(del);
+      frag.appendChild(li);
+    });
+    els.plantList.appendChild(frag);
+    syncPlantOptions();
+  }
+
+  els.saveForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearSaveMsg();
+    var name = (els.plantName.value || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (!name) {
+      var n = plants.length + 1;
+      do { name = '발전소 ' + n; n += 1; } while (plants.some(function (p) { return p.name === name; }));
+    }
+    var idx = -1;
+    for (var i = 0; i < plants.length; i++) { if (plants[i].name === name) { idx = i; break; } }
+    var entry = {
+      id: idx >= 0 ? plants[idx].id : newId(),
+      name: name,
+      kw: inputs.kw, hours: inputs.hours, smp: inputs.smp, rec: inputs.rec,
+      weight: inputs.weight, days: inputs.days,
+      contractMode: inputs.contractMode, fixedInputMode: inputs.fixedInputMode,
+      fixedBidPrice: inputs.fixedBidPrice, fixedUnitPrice: inputs.fixedUnitPrice,
+      savedAt: Date.now()
+    };
+    if (idx >= 0) {
+      plants[idx] = entry;
+      saveJSON(STORE.plants, plants);
+      renderPlants();
+      els.plantName.value = '';
+      toast('‘' + name + '’ 발전소를 업데이트했습니다');
+      return;
+    }
+    if (plants.length >= MAX_PLANTS) {
+      els.saveMsg.textContent = '저장은 최대 20개까지 할 수 있어요. 기존 발전소를 하나 삭제한 뒤 저장해 주세요.';
+      return;
+    }
+    plants.push(entry);
+    saveJSON(STORE.plants, plants);
+    renderPlants();
+    els.plantName.value = '';
+    toast('‘' + name + '’ 발전소를 저장했습니다');
+  });
+
+  els.plantList.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!btn) return;
+    var loadId = btn.getAttribute('data-load');
+    var delId = btn.getAttribute('data-del');
+    if (loadId) {
+      var p = null;
+      for (var i = 0; i < plants.length; i++) { if (plants[i].id === loadId) { p = plants[i]; break; } }
+      if (!p) return;
+      clearSaveMsg();
+      inputs.kw = p.kw; inputs.hours = p.hours; inputs.smp = p.smp; inputs.rec = p.rec;
+      inputs.weight = p.weight; inputs.days = p.days;
+      inputs.contractMode = p.contractMode; inputs.fixedInputMode = p.fixedInputMode;
+      inputs.fixedBidPrice = p.fixedBidPrice; inputs.fixedUnitPrice = p.fixedUnitPrice;
+      saveJSON(STORE.inputs, inputs);
+      syncInputsUI(false);
+      syncContractUI();
+      renderCalc();
+      if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast('‘' + p.name + '’ 불러왔습니다');
+      return;
+    }
+    if (delId) {
+      var idx = -1;
+      for (var j = 0; j < plants.length; j++) { if (plants[j].id === delId) { idx = j; break; } }
+      if (idx < 0) return;
+      var removed = plants.splice(idx, 1)[0];
+      saveJSON(STORE.plants, plants);
+      renderPlants();
+      clearSaveMsg();
+      toast('‘' + removed.name + '’ 삭제했습니다');
+    }
+  });
+
+  /* ---------- 발전소 이름 공용 목록 (기록장·만료일 datalist) ---------- */
+  function syncPlantOptions() {
+    var seen = {};
+    var names = [];
+    function add(n) {
+      n = String(n || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+      if (n && !seen[n]) { seen[n] = true; names.push(n); }
+    }
+    plants.forEach(function (p) { add(p.name); });
+    logs.forEach(function (l) { add(l.plant); });
+    expiryItems.forEach(function (x) { add(x.plant); });
+    [els.logPlantOptions, els.expPlantOptions].forEach(function (dl) {
+      dl.textContent = '';
+      names.forEach(function (n) {
+        var o = document.createElement('option');
+        o.value = n;
+        dl.appendChild(o);
+      });
+    });
+  }
+
+  /* ---------- 탭 3: 기록장 (월별 실제 발전량·매출) ---------- */
+  function currentMonthKey() {
+    var now = kstParts(Date.now());
+    return monthKey(now.y, now.m);
+  }
+  function diffParts(actual, expected) {
+    var diff = actual - expected;
+    return { diff: diff, pct: expected > 0 ? (diff / expected) * 100 : null };
+  }
+  function renderLogPreview(r) {
+    var hasKwh = logDraft.kwh > 0;
+    var hasRev = logDraft.revenue > 0;
+    if (!hasKwh && !hasRev) {
+      els.logCompare.innerHTML = '<p class="is-idle">실제 발전량·정산 매출을 입력하면 현재 \'월 수익\' 조건(예상 '
+        + fmt1(r.kWh) + ' kWh · ' + fmtWon(r.supply) + '원)과 바로 비교해 드려요.</p>';
+      return;
+    }
+    var html = '';
+    if (hasKwh) {
+      if (r.kWh > 0) {
+        var dk = diffParts(logDraft.kwh, r.kWh);
+        var cls = dk.diff > 0.05 ? 'is-up' : dk.diff < -0.05 ? 'is-down' : '';
+        html += '<p class="' + cls + '">발전량 — 예상 ' + fmt1(r.kWh) + ' kWh 대비 <b>' + signedNum(dk.diff, 1)
+          + ' kWh (' + fmtSignedPct(dk.pct) + ')</b></p>';
+      } else {
+        html += '<p>발전량 — 예상 0 kWh (\'월 수익\' 조건을 먼저 입력해 주세요)</p>';
+      }
+    }
+    if (hasRev) {
+      if (r.supply > 0) {
+        var dr = diffParts(logDraft.revenue, r.supply);
+        var cls2 = dr.diff > 0.5 ? 'is-up' : dr.diff < -0.5 ? 'is-down' : '';
+        html += '<p class="' + cls2 + '">매출 — 예상 공급가 ' + fmtWon(r.supply) + '원 대비 <b>'
+          + (dr.diff > 0 ? '+' : dr.diff < 0 ? '-' : '') + fmtWon(Math.abs(dr.diff))
+          + '원 (' + fmtSignedPct(dr.pct) + ')</b></p>';
+      } else {
+        html += '<p>매출 — 예상 공급가 0원 (\'월 수익\' 조건을 먼저 입력해 주세요)</p>';
+      }
+    }
+    els.logCompare.innerHTML = html;
+  }
+  function renderLog() {
+    var r = compute(inputs);
+    els.logBasisPill.textContent = fmt1(inputs.kw) + 'kW · ' + fmtHours(inputs.hours) + 'h · ' + inputs.days + '일';
+    els.logCount.textContent = logs.length + '건';
+    els.logEmpty.hidden = logs.length > 0;
+    els.logList.textContent = '';
+    renderLogPreview(r);
+
+    var sorted = logs.slice().sort(function (a, b) {
+      if (a.month !== b.month) return a.month < b.month ? 1 : -1;
+      if (a.plant !== b.plant) return a.plant < b.plant ? -1 : 1;
+      return (b.savedAt || 0) - (a.savedAt || 0);
+    });
+    var shown = sorted.slice(0, MAX_LOGS_SHOWN);
+    var maxRev = 1;
+    shown.forEach(function (e) { if (e.revenue > maxRev) maxRev = e.revenue; });
+    var frag = document.createDocumentFragment();
+    shown.forEach(function (e) {
+      var dRev = diffParts(e.revenue, r.supply);
+      var dKwh = diffParts(e.kwh, r.kWh);
+      var li = document.createElement('li');
+      li.className = 'log-item';
+      li.setAttribute('data-log-id', e.id);
+
+      var top = document.createElement('div');
+      top.className = 'log-item-top';
+      var monthEl = document.createElement('span');
+      monthEl.className = 'log-item-month';
+      monthEl.textContent = e.month;
+      var plantEl = document.createElement('small');
+      plantEl.textContent = e.plant;
+      monthEl.appendChild(plantEl);
+      var revEl = document.createElement('span');
+      revEl.className = 'log-item-rev';
+      revEl.textContent = fmtWon(e.revenue) + '원';
+      top.appendChild(monthEl);
+      top.appendChild(revEl);
+      li.appendChild(top);
+
+      var track = document.createElement('div');
+      track.className = 'log-bar-track';
+      track.setAttribute('aria-hidden', 'true');
+      var fill = document.createElement('i');
+      fill.style.width = Math.max(2, Math.round((e.revenue / maxRev) * 1000) / 10) + '%';
+      track.appendChild(fill);
+      li.appendChild(track);
+
+      var meta = document.createElement('div');
+      meta.className = 'log-item-meta';
+      var actual = document.createElement('span');
+      actual.className = 'log-item-actual';
+      actual.textContent = '발전량 ' + fmt1(e.kwh) + ' kWh';
+      var chip = document.createElement('span');
+      chip.className = 'err-chip';
+      if (r.supply > 0) {
+        chip.textContent = (dRev.diff > 0 ? '+' : dRev.diff < 0 ? '-' : '') + fmtWon(Math.abs(dRev.diff))
+          + '원 (' + fmtSignedPct(dRev.pct) + ')';
+        if (dRev.diff > 0.5) chip.className += ' is-up';
+        else if (dRev.diff < -0.5) chip.className += ' is-down';
+      } else {
+        chip.textContent = '비교 불가';
+      }
+      meta.appendChild(actual);
+      meta.appendChild(chip);
+      li.appendChild(meta);
+
+      var foot = document.createElement('div');
+      foot.className = 'log-item-foot';
+      var expEl = document.createElement('span');
+      expEl.className = 'log-item-exp';
+      var footTxt = '기준: 예상 ' + fmt1(r.kWh) + ' kWh · ' + fmtWon(r.supply) + '원';
+      if (r.kWh > 0) footTxt += ' · 발전량 ' + signedNum(dKwh.diff, 1) + ' kWh (' + fmtSignedPct(dKwh.pct) + ')';
+      expEl.textContent = footTxt;
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'log-del';
+      del.setAttribute('data-log-del', e.id);
+      del.setAttribute('aria-label', e.month + ' ' + e.plant + ' 기록 삭제');
+      del.textContent = '삭제';
+      foot.appendChild(expEl);
+      foot.appendChild(del);
+      li.appendChild(foot);
+      frag.appendChild(li);
+    });
+    els.logList.appendChild(frag);
+    syncPlantOptions();
+  }
+
+  els.logKwh.addEventListener('focus', function () {
+    if (logDraft.kwh > 0) els.logKwh.value = String(logDraft.kwh);
+  });
+  els.logKwh.addEventListener('input', function () {
+    var clean = sanitizeTyping(els.logKwh.value, true);
+    if (clean !== els.logKwh.value) els.logKwh.value = clean;
+    logDraft.kwh = parseNum(clean);
+    renderLogPreview(compute(inputs));
+  });
+  els.logKwh.addEventListener('blur', function () {
+    if (logDraft.kwh > 0) els.logKwh.value = nf2.format(logDraft.kwh);
+  });
+  els.logKwh.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); els.logKwh.blur(); } });
+
+  els.logRev.addEventListener('focus', function () {
+    if (logDraft.revenue > 0) els.logRev.value = String(Math.round(logDraft.revenue));
+  });
+  els.logRev.addEventListener('input', function () {
+    var clean = sanitizeTyping(els.logRev.value, false);
+    if (clean !== els.logRev.value) els.logRev.value = clean;
+    logDraft.revenue = parseNum(clean);
+    renderLogPreview(compute(inputs));
+  });
+  els.logRev.addEventListener('blur', function () {
+    if (logDraft.revenue > 0) els.logRev.value = fmtWon(logDraft.revenue);
+  });
+  els.logRev.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); els.logRev.blur(); } });
+
+  els.logForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    els.logMsg.textContent = '';
+    var month = String(els.logMonth.value || '').trim();
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+      els.logMsg.textContent = '대상 월을 YYYY-MM 형식으로 선택해 주세요.';
+      return;
+    }
+    var plant = (els.logPlant.value || '').replace(/\s+/g, ' ').trim().slice(0, 20) || '솔라1호';
+    var kwh = round2(logDraft.kwh);
+    var revenue = Math.round(Number(logDraft.revenue) || 0);
+    if (!(kwh > 0) && !(revenue > 0)) {
+      els.logMsg.textContent = '실제 발전량 또는 실제 정산 매출을 입력해 주세요.';
+      return;
+    }
+    var idx = -1;
+    for (var i = 0; i < logs.length; i++) {
+      if (logs[i].month === month && logs[i].plant === plant) { idx = i; break; }
+    }
+    var entry = {
+      id: idx >= 0 ? logs[idx].id : newId(),
+      month: month, plant: plant, kwh: kwh, revenue: revenue, savedAt: Date.now()
+    };
+    if (idx >= 0) logs[idx] = entry; else logs.push(entry);
+    saveJSON(STORE.logs, logs);
+    logDraft.kwh = 0;
+    logDraft.revenue = 0;
+    els.logKwh.value = '';
+    els.logRev.value = '';
+    renderLog();
+    toast('‘' + month + ' · ' + plant + '’ 기록을 저장했습니다');
+  });
+
+  els.logList.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-log-del]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-log-del');
+    var idx = -1;
+    for (var i = 0; i < logs.length; i++) { if (logs[i].id === id) { idx = i; break; } }
+    if (idx < 0) return;
+    var removed = logs.splice(idx, 1)[0];
+    saveJSON(STORE.logs, logs);
+    renderLog();
+    toast('‘' + removed.month + ' · ' + removed.plant + '’ 기록을 삭제했습니다');
+  });
+
+  /* ---------- 탭 4: 인증서 · 안전검사 만료 D-Day ---------- */
+  function expiryChip(diff) {
+    if (diff == null) return { text: '미입력', cls: 'is-none' };
+    if (diff < 0) return { text: '만료 D+' + (-diff), cls: 'is-urgent is-expired' };
+    if (diff === 0) return { text: 'D-DAY', cls: 'is-urgent' };
+    if (diff <= 14) return { text: 'D-' + diff, cls: 'is-urgent' };
+    if (diff <= 30) return { text: 'D-' + diff, cls: 'is-warn' };
+    return { text: 'D-' + diff, cls: 'is-ok' };
+  }
+  function expirySoonest(x, now) {
+    var a = daysUntilYmd(x.certDate, now);
+    var b = daysUntilYmd(x.inspectDate, now);
+    if (a == null) return b;
+    if (b == null) return a;
+    return Math.min(a, b);
+  }
+  function renderExpiry(now) {
+    var sorted = expiryItems.slice().sort(function (a, b) {
+      var da = expirySoonest(a, now), db = expirySoonest(b, now);
+      if (da == null && db == null) return 0;
+      if (da == null) return 1;
+      if (db == null) return -1;
+      return da - db;
+    });
+    els.expiryEmpty.hidden = sorted.length > 0;
+    els.expiryList.textContent = '';
+    var frag = document.createDocumentFragment();
+    sorted.forEach(function (x) {
+      var li = document.createElement('li');
+      li.className = 'exp-item';
+      li.setAttribute('data-exp-id', x.id);
+      var top = document.createElement('div');
+      top.className = 'exp-top';
+      var name = document.createElement('span');
+      name.className = 'exp-plant';
+      name.textContent = x.plant;
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'exp-del';
+      del.setAttribute('data-exp-del', x.id);
+      del.setAttribute('aria-label', x.plant + ' 만료일 삭제');
+      del.textContent = '삭제';
+      top.appendChild(name);
+      top.appendChild(del);
+      li.appendChild(top);
+      [['공동인증서', x.certDate], ['전기안전 검사', x.inspectDate]].forEach(function (pair) {
+        var diff = daysUntilYmd(pair[1], now);
+        var info = expiryChip(diff);
+        var row = document.createElement('div');
+        row.className = 'exp-row';
+        var lab = document.createElement('span');
+        lab.className = 'exp-label';
+        lab.textContent = pair[0];
+        var date = document.createElement('span');
+        date.className = 'exp-date';
+        date.textContent = pair[1] ? pair[1] : '날짜 미입력';
+        var chip = document.createElement('span');
+        chip.className = 'exp-chip ' + info.cls;
+        chip.textContent = info.text;
+        if (diff != null) chip.setAttribute('data-days', String(diff));
+        row.appendChild(lab);
+        row.appendChild(date);
+        row.appendChild(chip);
+        li.appendChild(row);
+      });
+      frag.appendChild(li);
+    });
+    els.expiryList.appendChild(frag);
+    syncPlantOptions();
+  }
+  els.expiryForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    els.expMsg.textContent = '';
+    var plant = (els.expPlant.value || '').replace(/\s+/g, ' ').trim().slice(0, 20) || '솔라1호';
+    var cert = String(els.certDate.value || '').trim();
+    var insp = String(els.inspectDate.value || '').trim();
+    if (cert && parseYmd(cert) == null) {
+      els.expMsg.textContent = '공동인증서 만료일을 올바른 날짜로 선택해 주세요.';
+      return;
+    }
+    if (insp && parseYmd(insp) == null) {
+      els.expMsg.textContent = '전기안전 정기검사일을 올바른 날짜로 선택해 주세요.';
+      return;
+    }
+    if (!cert && !insp) {
+      els.expMsg.textContent = '공동인증서 만료일 또는 전기안전 정기검사일을 하나 이상 입력해 주세요.';
+      return;
+    }
+    var idx = -1;
+    for (var i = 0; i < expiryItems.length; i++) { if (expiryItems[i].plant === plant) { idx = i; break; } }
+    var entry = {
+      id: idx >= 0 ? expiryItems[idx].id : newId(),
+      plant: plant, certDate: cert, inspectDate: insp, updatedAt: Date.now()
+    };
+    if (idx >= 0) expiryItems[idx] = entry; else expiryItems.push(entry);
+    saveJSON(STORE.expiry, expiryItems);
+    els.expPlant.value = '';
+    els.certDate.value = '';
+    els.inspectDate.value = '';
+    renderExpiry(kstParts(Date.now()));
+    toast('‘' + plant + '’ 만료일을 저장했습니다');
+  });
+  els.expiryList.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-exp-del]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-exp-del');
+    var idx = -1;
+    for (var i = 0; i < expiryItems.length; i++) { if (expiryItems[i].id === id) { idx = i; break; } }
+    if (idx < 0) return;
+    var removed = expiryItems.splice(idx, 1)[0];
+    saveJSON(STORE.expiry, expiryItems);
+    renderExpiry(kstParts(Date.now()));
+    toast('‘' + removed.plant + '’ 만료일을 삭제했습니다');
+  });
+
+  /* ---------- 탭 4: 세금계산서 마감 D-Day ---------- */
+  function updateProgress(done) {
+    var total = SCHEDULE.length;
+    els.progressFill.style.width = Math.round((done / total) * 100) + '%';
+    els.progressText.textContent = done + ' / ' + total + ' 완료';
+  }
+
+  function renderSchedule(now) {
+    var vm = addMonths(now.y, now.m, viewOffset);
+    var mk = monthKey(vm.y, vm.m);
+    els.monthLabel.textContent = vm.y + '년 ' + vm.m + '월';
+    els.monthLabel.setAttribute('aria-label', vm.y + '년 ' + vm.m + '월 체크리스트, 누르면 이번 달로 이동');
+
+    var allChecks = readChecks();
+    var mc = (allChecks[mk] && typeof allChecks[mk] === 'object') ? allChecks[mk] : {};
+    var frag = document.createDocumentFragment();
+    var done = 0;
+
+    SCHEDULE.forEach(function (item) {
+      var occ = nextOccurrence(item.day, now);
+      var checked = !!mc[item.key];
+      if (checked) done += 1;
+
+      var li = document.createElement('li');
+      li.className = 'check-item' + (checked ? ' is-done' : '');
+
+      var label = document.createElement('label');
+      label.className = 'check-main';
+      label.htmlFor = 'chk-' + item.key;
+
+      var input = document.createElement('input');
+      input.type = 'checkbox';
+      input.id = 'chk-' + item.key;
+      input.checked = checked;
+      input.setAttribute('data-key', item.key);
+      input.setAttribute('data-month', mk);
+
+      var box = document.createElement('span');
+      box.className = 'check-box';
+      box.setAttribute('aria-hidden', 'true');
+
+      var text = document.createElement('span');
+      text.className = 'check-text';
+      var title = document.createElement('span');
+      title.className = 'check-title';
+      title.textContent = item.title;
+      var note = document.createElement('span');
+      note.className = 'check-note';
+      note.textContent = item.note;
+      text.appendChild(title);
+      text.appendChild(note);
+
+      label.appendChild(input);
+      label.appendChild(box);
+      label.appendChild(text);
+
+      var chip = document.createElement('span');
+      chip.className = 'day-chip';
+      var dayNum = document.createElement('span');
+      dayNum.className = 'day-num';
+      dayNum.textContent = item.day + '일';
+      var dd = document.createElement('span');
+      dd.className = 'dday-chip' + (occ.diffDays === 0 ? ' is-today' : '');
+      dd.textContent = ddayText(occ.diffDays);
+      chip.appendChild(dayNum);
+      chip.appendChild(dd);
+
+      li.appendChild(label);
+      li.appendChild(chip);
+      frag.appendChild(li);
+    });
+
+    els.checkList.textContent = '';
+    els.checkList.appendChild(frag);
+    updateProgress(done);
+  }
+
+  function tickDday() {
+    var nowMs = Date.now();
+    var now = kstParts(nowMs);
+    var stamp = now.y + '-' + now.m + '-' + now.d;
+
+    var todayStr = now.y + '년 ' + now.m + '월 ' + now.d + '일 ' + WEEKDAY[now.wd] + '요일 · 한국 표준시(KST) 기준';
+    if (els.todayText.textContent !== todayStr) els.todayText.textContent = todayStr;
+
+    var nearest = null;
+    SCHEDULE.forEach(function (item) {
+      var occ = nextOccurrence(item.day, now);
+      occ.item = item;
+      if (!nearest || occ.diffDays < nearest.diffDays) nearest = occ;
+    });
+
+    els.nextDday.textContent = ddayText(nearest.diffDays);
+    els.nextDday.classList.toggle('is-today', nearest.diffDays === 0);
+    els.nextTitle.textContent = nearest.item.title;
+    els.nextDate.textContent = nearest.y + '년 ' + nearest.m + '월 ' + nearest.d + '일 (' + WEEKDAY[nearest.wd] + ')';
+    els.nextCountdown.textContent = countdownText(nearest.endMs - nowMs);
+    els.tabDdayBadge.textContent = ddayText(nearest.diffDays);
+    els.tabDdayBadge.classList.toggle('is-today', nearest.diffDays === 0);
+
+    if (stamp !== dayStamp) {
+      dayStamp = stamp;
+      renderSchedule(now);
+      renderExpiry(now);
+    }
+  }
+
+  els.checkList.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || t.type !== 'checkbox') return;
+    var mk = t.getAttribute('data-month');
+    var key = t.getAttribute('data-key');
+    var allChecks = readChecks();
+    if (!allChecks[mk] || typeof allChecks[mk] !== 'object') allChecks[mk] = {};
+    if (t.checked) allChecks[mk][key] = true; else delete allChecks[mk][key];
+    if (Object.keys(allChecks[mk]).length === 0) delete allChecks[mk];
+    saveJSON(STORE.checks, allChecks);
+    var li = t.closest ? t.closest('.check-item') : null;
+    if (li) li.classList.toggle('is-done', t.checked);
+    var done = els.checkList.querySelectorAll('input[type="checkbox"]:checked').length;
+    updateProgress(done);
+  });
+
+  els.prevMonth.addEventListener('click', function () {
+    viewOffset -= 1;
+    renderSchedule(kstParts(Date.now()));
+  });
+  els.nextMonth.addEventListener('click', function () {
+    viewOffset += 1;
+    renderSchedule(kstParts(Date.now()));
+  });
+  els.monthLabel.addEventListener('click', function () {
+    if (viewOffset !== 0) {
+      viewOffset = 0;
+      renderSchedule(kstParts(Date.now()));
+      toast('이번 달 체크리스트로 이동했습니다');
+    }
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') tickDday();
+  });
+
+  /* ---------- 탭 2: 현물 vs 장기계약 ---------- */
+  function fmtSignedPct(v) {
+    var n = Math.round((Number(v) || 0) * 10) / 10;
+    if (Object.is(n, -0)) n = 0;
+    return (n > 0 ? '+' : '') + n.toFixed(1) + '%';
+  }
+  /* 금액을 '만원/억' 단위로 짧게 표시 (만원 반올림) */
+  function fmtShortWon(n) {
+    var v = Math.round((Number(n) || 0) / 1e4) * 1e4;
+    if (v >= 1e8) {
+      var eok = Math.floor(v / 1e8);
+      var man = Math.round((v - eok * 1e8) / 1e4);
+      return man === 0 ? eok + '억원' : eok + '억 ' + nf0.format(man) + '만원';
+    }
+    return nf0.format(Math.round(v / 1e4)) + '만원';
+  }
+  function fmtDiff(n) {
+    var a = Math.abs(Number(n) || 0);
+    if (a >= 1e4) return fmtShortWon(a);
+    return nf0.format(Math.round(a)) + '원';
+  }
+  function fmtAxis(v) {
+    if (v === 0) return '0';
+    if (v >= 1e8) return (Math.round(v / 1e7) / 10) + '억';
+    if (v >= 1e4) return nf0.format(Math.round(v / 1e4)) + '만';
+    return nf0.format(v);
+  }
+  function niceStep(raw) {
+    if (!(raw > 0)) return 1;
+    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var n = raw / mag;
+    var f = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return f * mag;
+  }
+
+  function findCross(a, b) {
+    for (var i = 1; i < a.length; i++) {
+      var d0 = a[i - 1] - b[i - 1], d1 = a[i] - b[i];
+      if (i === 1) { if (d1 === 0) return { year: 1, value: a[1] }; continue; }
+      if ((d0 > 0 && d1 < 0) || (d0 < 0 && d1 > 0) || (d1 === 0 && d0 !== 0)) {
+        var t = d0 / (d0 - d1);
+        if (!isFinite(t)) t = 0;
+        return { year: (i - 1) + t, value: a[i - 1] + (a[i] - a[i - 1]) * t };
+      }
+    }
+    return null;
+  }
+
+  /* 현물 vs 장기계약 20년 시뮬레이션 (모두 원 단위, VAT 별도) */
+  function computeCompare(v, c) {
+    var monthlyKwh = v.kw * v.hours * v.days;
+    var year1Kwh = monthlyKwh * 12;
+    var recEff = v.rec * v.weight / 1000; /* REC 단가 × 가중치 ÷ 1,000 = 원/kWh */
+    var spotP1 = v.smp + recEff;
+    var r = c.spotTrend / 100, s = c.recScenario / 100, d = c.degradation / 100;
+    var fixedPerKwh = c.mode === 'bid'
+      ? Math.max(0, (LT_BASE_PRICE + (c.bidPrice - LT_BASE_PRICE) * v.weight) / 1000)
+      : c.fixedPrice;
+
+    var YEARS = 20;
+    var spotCum = [0], ltCum = [0];
+    var uContract = 0, vContract = 0;
+    for (var y = 1; y <= YEARS; y++) {
+      var vol = year1Kwh * Math.pow(1 - d, y - 1);
+      var sp = (v.smp + recEff * Math.pow(1 + s, y - 1)) * Math.pow(1 + r, y - 1);
+      var lp = y <= c.contractYears ? fixedPerKwh : sp;
+      spotCum.push(spotCum[y - 1] + vol * sp);
+      ltCum.push(ltCum[y - 1] + vol * lp);
+      if (y <= c.contractYears) {
+        vContract += vol;
+        uContract += (spotP1 > 0 ? sp / spotP1 : Math.pow(1 + r, y - 1)) * vol;
+      }
+    }
+    var breakeven = uContract > 0 ? fixedPerKwh * vContract / uContract : 0;
+    return {
+      recEff: recEff, spotP1: spotP1, fixedPerKwh: fixedPerKwh,
+      spotMonthly: monthlyKwh * spotP1, ltMonthly: monthlyKwh * fixedPerKwh,
+      spotCum: spotCum, ltCum: ltCum, breakeven: breakeven,
+      cross: findCross(spotCum, ltCum)
+    };
+  }
+
+  function chartAria(m) {
+    var txt = '연도별 누적 매출 비교 그래프. 20년 누적 현물시장 ' + fmtShortWon(m.spotCum[20]) + ', 장기계약 ' + fmtShortWon(m.ltCum[20]) + '.';
+    if (m.cross) txt += ' 교차점 ' + (Math.round(m.cross.year * 10) / 10) + '년.';
+    return txt;
+  }
+
+  function buildChart(m) {
+    var W = 300, H = 200, L = 42, R = 14, T = 14, B = 26;
+    var pw = W - L - R, ph = H - T - B;
+    var maxV = Math.max(m.spotCum[20], m.ltCum[20], 1);
+    var step = niceStep(maxV / 3);
+    var ymax = Math.max(step, Math.ceil(maxV / step) * step);
+    function X(yr) { return L + (yr / 20) * pw; }
+    function Y(val) { return T + ph - (val / ymax) * ph; }
+    var p = [];
+    p.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + chartAria(m) + '">');
+    var v;
+    for (v = 0; v <= ymax + 1e-6; v += step) {
+      var yy = Y(v);
+      p.push('<line class="chart-grid" x1="' + L + '" y1="' + yy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yy.toFixed(1) + '"/>');
+      p.push('<text class="chart-tick" x="' + (L - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end">' + fmtAxis(v) + '</text>');
+    }
+    [0, 5, 10, 15, 20].forEach(function (yr) {
+      p.push('<text class="chart-tick" x="' + X(yr).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + '년</text>');
+    });
+    var ptsS = [], ptsL = [];
+    for (var i = 0; i <= 20; i++) {
+      ptsS.push(X(i).toFixed(1) + ',' + Y(m.spotCum[i]).toFixed(1));
+      ptsL.push(X(i).toFixed(1) + ',' + Y(m.ltCum[i]).toFixed(1));
+    }
+    p.push('<polyline class="chart-line-lt" points="' + ptsL.join(' ') + '"/>');
+    p.push('<polyline class="chart-line-spot" points="' + ptsS.join(' ') + '"/>');
+    p.push('<circle class="chart-dot-lt" cx="' + X(20).toFixed(1) + '" cy="' + Y(m.ltCum[20]).toFixed(1) + '" r="3"/>');
+    p.push('<circle class="chart-dot-spot" cx="' + X(20).toFixed(1) + '" cy="' + Y(m.spotCum[20]).toFixed(1) + '" r="3"/>');
+    if (m.cross && m.cross.year <= 20) {
+      var cx = X(m.cross.year), cy = Y(m.cross.value);
+      p.push('<line class="chart-cross-line" x1="' + cx.toFixed(1) + '" y1="' + T + '" x2="' + cx.toFixed(1) + '" y2="' + (T + ph) + '"/>');
+      p.push('<circle class="chart-cross-dot" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4"/>');
+      var anchor = cx > W - 78 ? 'end' : 'start';
+      var lx = anchor === 'end' ? cx - 6 : cx + 6;
+      p.push('<text class="chart-cross-label" x="' + lx.toFixed(1) + '" y="' + (T + 11) + '" text-anchor="' + anchor + '">교차 ' + (Math.round(m.cross.year * 10) / 10) + '년</text>');
+    }
+    p.push('</svg>');
+    return p.join('');
+  }
+
+  function ltVsSpotText(fixed, spotP1) {
+    if (spotP1 <= 0) return '';
+    var d = fixed - spotP1;
+    if (Math.abs(d) < 0.05) return ' · 현재 현물 합산 단가와 같아요';
+    return ' · 현재 현물 합산 단가(' + fmtP(spotP1) + '원) 대비 ' + (d < 0 ? '-' : '+') + fmtP(Math.abs(d)) + '원 (' + fmtSignedPct(d / spotP1 * 100) + ')';
+  }
+
+  function renderCompare() {
+    var m = computeCompare(inputs, cmp);
+
+    els.cmpSpotPrice.textContent = fmtP(m.spotP1);
+    els.cmpSpotSub.textContent = 'SMP ' + fmt1(inputs.smp) + '원 + REC ' + fmtWon(inputs.rec) + '원 × 가중치 ' + fmtWeight(inputs.weight)
+      + ' = ' + fmtP(m.recEff) + '원/kWh · ' + fmt1(inputs.kw) + 'kW · ' + fmt1(inputs.hours) + 'h · ' + inputs.days + '일';
+    els.spotTrendVal.textContent = fmtSignedPct(cmp.spotTrend);
+    els.spotTrend.style.setProperty('--range-pct', (((cmp.spotTrend + 10) / 15) * 100).toFixed(1) + '%');
+
+    if (cmp.mode === 'bid') {
+      els.ltCalcNote.innerHTML = '환산 고정단가 <b>' + fmtP(m.fixedPerKwh) + '원/kWh</b> (' + fmtWon(m.fixedPerKwh * 1000) + '원/MWh) = 기준가 86,350 + (낙찰가 '
+        + fmtWon(cmp.bidPrice) + ' - 86,350) × 가중치 ' + fmtWeight(inputs.weight) + ltVsSpotText(m.fixedPerKwh, m.spotP1);
+    } else {
+      els.ltCalcNote.innerHTML = '고정단가 <b>' + fmtP(m.fixedPerKwh) + '원/kWh</b>' + ltVsSpotText(m.fixedPerKwh, m.spotP1);
+    }
+
+    els.cmpBasisPill.textContent = fmt1(inputs.kw) + 'kW · ' + fmt1(inputs.hours) + 'h · ' + inputs.days + '일';
+    els.cmpSpotMonthly.textContent = fmtWon(m.spotMonthly);
+    els.cmpLtMonthly.textContent = fmtWon(m.ltMonthly);
+    els.cmpSpotMonthly.parentElement.classList.toggle('is-tight', els.cmpSpotMonthly.textContent.length > 9);
+    els.cmpLtMonthly.parentElement.classList.toggle('is-tight', els.cmpLtMonthly.textContent.length > 9);
+    els.cmpSpotUnit.textContent = '합산 ' + fmtP(m.spotP1) + '원/kWh';
+    els.cmpLtUnit.textContent = (cmp.mode === 'bid' ? '환산 고정 ' : '고정 ') + fmtP(m.fixedPerKwh) + '원/kWh';
+    els.cmpLtTagYears.textContent = cmp.contractYears + '년';
+    els.cmpChartYears.textContent = cmp.contractYears + '년';
+    var maxMonthly = Math.max(m.spotMonthly, m.ltMonthly, 1);
+    els.cmpSpotBar.style.width = Math.max(2, m.spotMonthly / maxMonthly * 100).toFixed(1) + '%';
+    els.cmpLtBar.style.width = Math.max(2, m.ltMonthly / maxMonthly * 100).toFixed(1) + '%';
+
+    var mdiff = m.spotMonthly - m.ltMonthly;
+    if (Math.abs(mdiff) < 0.5) {
+      els.cmpMonthlyDiff.textContent = '첫해 월 예상 매출이 현물시장과 장기계약이 같아요.';
+      els.cmpMonthlyDiff.className = 'cmp-verdict';
+    } else {
+      var spotWin = mdiff > 0;
+      var base = Math.min(m.spotMonthly, m.ltMonthly) || 1;
+      els.cmpMonthlyDiff.textContent = '첫해 월 매출은 ' + (spotWin ? '현물시장' : '장기계약') + '이 ' + fmtWon(Math.abs(mdiff))
+        + '원 유리해요 (+' + fmt1(Math.abs(mdiff) / base * 100) + '%)';
+      els.cmpMonthlyDiff.className = 'cmp-verdict ' + (spotWin ? 'is-spot' : 'is-lt');
+    }
+
+    [1, 10, 20].forEach(function (yr) {
+      var sCum = m.spotCum[yr], lCum = m.ltCum[yr], diff = sCum - lCum;
+      var sNum = $('cmpSpotCum' + yr), lNum = $('cmpLtCum' + yr), chip = $('cmpDiff' + yr);
+      sNum.textContent = fmtShortWon(sCum);
+      lNum.textContent = fmtShortWon(lCum);
+      $('cmpValSpot' + yr).classList.toggle('is-win', diff > 0.5);
+      $('cmpValLt' + yr).classList.toggle('is-win', diff < -0.5);
+      if (Math.abs(diff) < 0.5) {
+        chip.textContent = '차이 없음';
+        chip.className = 'cmp-chip is-tie';
+      } else if (diff > 0) {
+        chip.textContent = '현물시장 +' + fmtDiff(diff) + ' 유리';
+        chip.className = 'cmp-chip is-spot';
+      } else {
+        chip.textContent = '장기계약 +' + fmtDiff(diff) + ' 유리';
+        chip.className = 'cmp-chip is-lt';
+      }
+    });
+
+    var be = m.breakeven;
+    if (be > 0 && isFinite(be)) {
+      els.cmpBreakeven.textContent = fmtP(be);
+      els.cmpBreakevenSentence.innerHTML = '현물 합산 단가가 <b>' + fmtP(be) + '원/kWh</b> 아래로 떨어지면 장기계약이 유리해요.';
+      var gap = m.spotP1 - be;
+      if (Math.abs(gap) < 0.05) {
+        els.cmpBreakevenMargin.textContent = '현재 현물 합산 단가 ' + fmtP(m.spotP1) + '원/kWh — 손익분기와 같아요';
+      } else if (gap > 0) {
+        els.cmpBreakevenMargin.textContent = '현재 현물 합산 단가 ' + fmtP(m.spotP1) + '원/kWh → ' + fmtP(gap) + '원 여유 (' + fmtP(gap / m.spotP1 * 100) + '% 높음)';
+      } else {
+        els.cmpBreakevenMargin.textContent = '현재 현물 합산 단가 ' + fmtP(m.spotP1) + '원/kWh → 이미 손익분기보다 ' + fmtP(-gap) + '원 낮아 장기계약이 유리해요';
+      }
+    } else {
+      els.cmpBreakeven.textContent = '—';
+      els.cmpBreakevenSentence.textContent = '발전량·단가를 입력하면 손익분기 현물 단가를 계산합니다.';
+      els.cmpBreakevenMargin.textContent = '';
+    }
+
+    els.cmpChart.innerHTML = buildChart(m);
+    var lastSpot = m.spotCum[20], lastLt = m.ltCum[20];
+    var spotAhead = lastSpot >= lastLt;
+    if (m.cross && m.cross.year <= 20) {
+      els.cmpChartCaption.textContent = '두 누적선은 ' + (Math.round(m.cross.year * 10) / 10) + '년차에 교차해요. 그 이후로는 '
+        + (spotAhead ? '현물시장' : '장기계약') + ' 누적 매출이 더 커요.';
+    } else if (Math.abs(lastSpot - lastLt) < 0.5) {
+      els.cmpChartCaption.textContent = '20년 누적 매출이 현물시장과 장기계약이 같아요.';
+    } else {
+      els.cmpChartCaption.textContent = '20년 내내 두 선이 교차하지 않아요. 현재 가정에서는 '
+        + (spotAhead ? '현물시장' : '장기계약') + ' 누적 매출이 ' + fmtDiff(lastSpot - lastLt) + ' 더 커요.';
+    }
+    els.cmpChartNote.textContent = '누적 공급가액(부가세 별도) 기준' + (cmp.contractYears < 20
+      ? ' · 계약 종료(' + cmp.contractYears + '년) 후 ' + (20 - cmp.contractYears) + '년은 현물 단가 가정 적용'
+      : '');
+    els.spotTrend.setAttribute('aria-valuetext', fmtSignedPct(cmp.spotTrend));
+  }
+
+  function syncCompareUI() {
+    els.spotTrend.value = String(cmp.spotTrend);
+    recScenarioBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-rec-scenario')) === cmp.recScenario ? 'true' : 'false');
+    });
+    ltModeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lt-mode') === cmp.mode ? 'true' : 'false');
+    });
+    ltYearsBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-lt-years')) === cmp.contractYears ? 'true' : 'false');
+    });
+    var isBid = cmp.mode === 'bid';
+    els.fixedPriceBlock.hidden = isBid;
+    els.bidPriceBlock.hidden = !isBid;
+    if (document.activeElement !== els.fixedPrice) els.fixedPrice.value = nf1.format(cmp.fixedPrice);
+    if (document.activeElement !== els.bidPrice) els.bidPrice.value = fmtWon(cmp.bidPrice);
+    if (document.activeElement !== els.degradation) els.degradation.value = nf1.format(cmp.degradation);
+  }
+
+  els.spotTrend.addEventListener('input', function () {
+    cmp.spotTrend = Math.min(5, Math.max(-10, Number(els.spotTrend.value) || 0));
+    saveJSON(STORE.compare, cmp);
+    renderCompare();
+  });
+  recScenarioBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      cmp.recScenario = Number(b.getAttribute('data-rec-scenario'));
+      saveJSON(STORE.compare, cmp);
+      syncCompareUI();
+      renderCompare();
+    });
+  });
+  ltModeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      cmp.mode = b.getAttribute('data-lt-mode');
+      saveJSON(STORE.compare, cmp);
+      syncCompareUI();
+      renderCompare();
+    });
+  });
+  ltYearsBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      cmp.contractYears = Number(b.getAttribute('data-lt-years'));
+      saveJSON(STORE.compare, cmp);
+      syncCompareUI();
+      renderCompare();
+    });
+  });
+  function bindCompareNum(el, key, allowDecimal, max, formatter) {
+    el.addEventListener('focus', function () {
+      el.value = allowDecimal ? String(cmp[key]) : String(Math.round(cmp[key]));
+    });
+    el.addEventListener('input', function () {
+      var clean = sanitizeTyping(el.value, allowDecimal);
+      if (clean !== el.value) el.value = clean;
+      var n = parseNum(clean);
+      if (n > max) n = max;
+      cmp[key] = n;
+      saveJSON(STORE.compare, cmp);
+      renderCompare();
+    });
+    el.addEventListener('blur', function () { el.value = formatter(cmp[key]); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+  }
+  bindCompareNum(els.fixedPrice, 'fixedPrice', true, 1000, function (v) { return nf1.format(v); });
+  bindCompareNum(els.bidPrice, 'bidPrice', false, 1000000, function (v) { return fmtWon(v); });
+  bindCompareNum(els.degradation, 'degradation', true, 10, function (v) { return nf1.format(v); });
+  els.compareResetBtn.addEventListener('click', function () {
+    cmp = {
+      spotTrend: CMP_DEFAULT.spotTrend, recScenario: CMP_DEFAULT.recScenario, mode: CMP_DEFAULT.mode,
+      fixedPrice: CMP_DEFAULT.fixedPrice, bidPrice: CMP_DEFAULT.bidPrice,
+      contractYears: CMP_DEFAULT.contractYears, degradation: CMP_DEFAULT.degradation
+    };
+    saveJSON(STORE.compare, cmp);
+    syncCompareUI();
+    renderCompare();
+    toast('비교 조건을 기본값으로 되돌렸습니다');
+  });
+
+  /* ---------- 시작 ---------- */
+  els.logMonth.value = currentMonthKey();
+  syncInputsUI(false);
+  syncContractUI();
+  syncNetUI();
+  syncCompareUI();
+  renderCalc();
+  renderPlants();
+  renderLog();
+  switchTab('calc');
+  tickDday();
+  setInterval(tickDday, 1000);
+})();
+</script>
+
+<script>
+  /* PWA 서비스 워커 등록 (상대 경로 — 루트 도메인·하위 경로 모두에서 동작) */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () { /* 등록 실패는 무시 */ });
+    });
+  }
+</script>
+</body>
+</html>
+

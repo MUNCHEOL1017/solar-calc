@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "솔라계산기",
+  "short_name": "솔라계산기",
+  "description": "태양광 발전소 월 예상 수익(SMP·REC)·월 순수익(실수령) 계산, 현물 vs 장기계약 비교, 월별 실적 기록장, 세금계산서·인증서·안전검사 마감 D-Day 계산기",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f2f4f7",
+  "background_color": "#f2f4f7",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
